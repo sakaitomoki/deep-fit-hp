@@ -5,7 +5,7 @@ import { SiLine } from "react-icons/si";
 import { Link } from "wouter";
 import SEO from "@/components/SEO";
 import { seoConfig, gymConfig } from "@/lib/gymConfig";
-import { useT } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
@@ -85,6 +85,7 @@ const equipment = [
 
 export default function About() {
   const t = useT();
+  const { lang } = useLang();
   return (
     <>
       <SEO title={seoConfig.pages.about.title} description={seoConfig.pages.about.description} path="/about" />
@@ -105,11 +106,11 @@ export default function About() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
-            className="font-display-jp text-[24px] sm:text-[28px] lg:text-[40px] text-white leading-tight"
+            className={`${lang === "en" ? "font-sans font-bold max-w-full break-normal" : "font-display-jp"} text-[24px] sm:text-[28px] lg:text-[40px] text-white leading-tight`}
           >
             <span className="block">{t("キックボクシングフィットネス")}</span>
             <span className="block text-[#F2AC55] text-[0.75em] leading-none my-1.5">×</span>
-            <span className="block">{t("ファンクショナルサーキット")}<br className="sm:hidden" />{t("トレーニング")}</span>
+            <span className="block">{t("ファンクショナルサーキット")}<br className="sm:hidden" />{lang === "en" ? " " : ""}{t("トレーニング")}</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -158,7 +159,7 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mb-14">
             <p className="text-[#F2AC55] text-xs tracking-[0.3em] uppercase mb-3">For You</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#4D5058]">{t("こんな気持ち、")}<br className="sm:hidden" />{t("ありませんか？")}</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#4D5058]">{t("こんな気持ち、")}<br className="sm:hidden" />{lang === "en" ? " " : ""}{t("ありませんか？")}</h2>
             <p className="mt-5 text-[#4D5058]/70 text-sm sm:text-base leading-relaxed">{t("はじめの不安は、みなさん同じです。")}</p>
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-3 gap-6">

@@ -127,7 +127,7 @@ export default function Instructors() {
                     <div className={`relative rounded-md overflow-hidden ${inst.aspect ?? "aspect-[4/3]"}`}>
                       <img
                         src={inst.image}
-                        alt={`${t("DEEP.FITインストラクター")} ${t(inst.nameJa)}（${t(inst.role)}）`}
+                        alt={t("DEEP.FITインストラクター") + " " + t(inst.nameJa) + "（" + t(inst.role) + "）"}
                         loading="lazy"
                         className="w-full h-full object-cover object-top"
                       />

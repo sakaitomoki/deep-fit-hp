@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { gymConfig, seoConfig } from "@/lib/gymConfig";
+import { useLang, useT } from "@/lib/i18n";
 
 interface SEOProps {
   title: string;
@@ -9,12 +10,16 @@ interface SEOProps {
   noindex?: boolean;
 }
 
-export default function SEO({ title, description, path = "", type = "website", noindex = false }: SEOProps) {
+export default function SEO({ title: titleJa, description: descriptionJa, path = "", type = "website", noindex = false }: SEOProps) {
+  const { lang } = useLang();
+  const t = useT();
+  const title = t(titleJa);
+  const description = t(descriptionJa);
   const url = `${seoConfig.siteUrl}${path || "/"}`;
   const ogImage = `${seoConfig.siteUrl}${seoConfig.ogImage}`;
 
   return (
-    <Helmet htmlAttributes={{ lang: "ja" }}>
+    <Helmet htmlAttributes={{ lang }}>
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="keywords" content={seoConfig.keywords} />
@@ -32,18 +37,18 @@ export default function SEO({ title, description, path = "", type = "website", n
       <meta property="og:url" content={url} />
       <meta property="og:type" content={type} />
       <meta property="og:locale" content={seoConfig.locale} />
-      <meta property="og:site_name" content={seoConfig.siteName} />
+      <meta property="og:site_name" content={t(seoConfig.siteName)} />
       <meta property="og:image" content={ogImage} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:type" content="image/jpeg" />
-      <meta property="og:image:alt" content="DEEP.FIT - JR尼崎駅徒歩10分のサーキットトレーニング×キックボクシングジム" />
+      <meta property="og:image:alt" content={t("DEEP.FIT - JR尼崎駅徒歩10分のサーキットトレーニング×キックボクシングジム")} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
-      <meta name="twitter:image:alt" content="DEEP.FIT - JR尼崎駅徒歩10分のサーキットトレーニング×キックボクシングジム" />
+      <meta name="twitter:image:alt" content={t("DEEP.FIT - JR尼崎駅徒歩10分のサーキットトレーニング×キックボクシングジム")} />
     </Helmet>
   );
 }
