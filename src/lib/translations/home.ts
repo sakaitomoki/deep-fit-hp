@@ -320,8 +320,8 @@ export const home: Record<string, string> = {
   "ヨガクラスの様子": "A yoga class",
   "ボクササイズクラスの様子": "A Boxercise class",
   "アニマルフロークラスの様子": "An Animal Flow class",
-  "11月末までの期間限定。": "Limited-time offer through the end of November.",
-  "🔥 先着15名限定": "🔥 First 15 members only",
-  "⏰ 11月末まで": "⏰ Through the end of November",
+  "埋まり次第終了。": "Ends once all spots are filled.",
+  "🔥 残り5名": "🔥 Only 5 spots left",
+  "⏰ 埋まり次第終了": "⏰ Ends when spots are filled",
   "※ご入会後、3ヶ月継続された方が対象です。": "* Available to those who remain members for 3 months after joining.",
 };
