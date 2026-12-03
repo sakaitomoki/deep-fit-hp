@@ -545,7 +545,7 @@ function OpeningOfferSection() {
           <div style={{ padding: "0 20px 20px" }}><PlanLineButton /></div>
         </motion.div>
 
-        {/* 男性限定 ジム掛け持ちプラン（月8回コース限定） */}
+        {/* 男性限定 ジム掛け持ちプラン（月4回コース限定） */}
         <MenDualGymCard />
 
         {/* ジム乗り換えキャンペーン */}
