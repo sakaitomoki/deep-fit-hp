@@ -311,6 +311,7 @@ export const home: Record<string, string> = {
   "👨 男性限定": "👨 Men only",
   "月4回コース限定": "4 Times/Month course only",
   "ジム掛け持ちプラン": "Dual-Gym Plan",
+  "週1回、筋トレとはまた違う運動を。": "Once a week, try a different kind of workout from strength training.",
   "※月4回コース限定のプランです。": "* This plan is available for the 4 Times/Month course only.",
   "（税込 ¥7,700/月）": "(tax incl. ¥7,700/mo)",
   "※他ジムの会員証を毎月ご提示いただくことが条件です。": "* To qualify, please show your other gym's membership card every month.",
