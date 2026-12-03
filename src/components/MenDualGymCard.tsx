@@ -38,10 +38,10 @@ export default function MenDualGymCard() {
           <span style={{ color: "#ffffff", fontSize: "clamp(38px,6vw,58px)", fontWeight: 900, fontFamily: "Oswald, sans-serif", textShadow: "0 2px 8px rgba(10,50,60,0.3)" }}>{offer.price}</span>
           <span style={{ color: "#ffffff", fontSize: 14, fontWeight: 800 }}>{t("/ 月")}</span>
         </div>
+        <p style={{ color: "rgba(255,255,255,0.9)", fontSize: 13, fontWeight: 700, marginTop: 4 }}>{t(offer.priceTaxNote)}</p>
       </div>
-      <p style={{ color: "#A99C92", fontSize: 11, padding: "14px 20px 0", textAlign: "center" }}>
-        {t("※月8回コース限定のプランです。")}{t(offer.priceTaxNote)}
-      </p>
+      <p style={{ color: "#A99C92", fontSize: 11, padding: "14px 20px 4px", textAlign: "center" }}>{t("※月8回コース限定のプランです。")}</p>
+      <p style={{ color: "#A99C92", fontSize: 11, padding: "0 20px 0", textAlign: "center" }}>{t("※他ジムの会員証を毎月ご提示いただくことが条件です。")}</p>
       <div style={{ padding: "0 20px 20px" }}>
         <a
           href={gymConfig.sns.line}
