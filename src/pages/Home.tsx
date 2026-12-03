@@ -367,7 +367,7 @@ function OpeningOfferSection() {
         >
           <p className="opening-offer-section__eyebrow text-[24px]">{t("秋のキャンペーン")}</p>
           <h2 className="opening-offer-section__title">
-            {t("夏の終わりが、")}<br />
+            {t("今日が、")}<br />
             {t("カラダ作りの始まり。")}
             <span>{t("4大特典")}</span>
           </h2>

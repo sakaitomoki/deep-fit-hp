@@ -354,7 +354,7 @@ export default function Schedule() {
               <Star className="w-3.5 h-3.5 fill-[#F2AC55] text-[#F2AC55]" />
             </div>
             <h2 className="text-[#4D5058] font-bold leading-tight mb-2" style={{ fontSize: "clamp(28px,5vw,52px)" }}>
-              {t("夏の終わりが、")}<br />
+              {t("今日が、")}<br />
               {t("カラダ作りの始まり。")}
             </h2>
             <p className="font-heading font-bold text-[#D99A40] mb-3" style={{ fontSize: "clamp(40px,8vw,80px)", lineHeight: 1 }}>
