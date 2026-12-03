@@ -3,6 +3,7 @@ import { Heart, Flame, Users, CheckCircle2, Star, Dumbbell, Zap, MapPin, ArrowRi
 import { SiLine, SiInstagram } from "react-icons/si";
 import { Link } from "wouter";
 import SEO from "@/components/SEO";
+import MenDualGymCard from "@/components/MenDualGymCard";
 import { seoConfig, gymConfig } from "@/lib/gymConfig";
 import { useT } from "@/lib/i18n";
 
@@ -499,6 +500,9 @@ export default function Schedule() {
             <p style={{ color: "#A99C92", fontSize: 11, padding: "14px 20px 0", textAlign: "center" }}>{t("※入会後、体験料3,300円を全額返金いたします。")}</p>
             <div style={{ padding: "0 20px 20px" }}><PlanLineButton /></div>
           </motion.div>
+
+          {/* 男性限定 ジム掛け持ちプラン（月8回コース限定） */}
+          <MenDualGymCard />
 
           {/* ジム乗り換えキャンペーン */}
           <motion.div

@@ -129,6 +129,11 @@ export const gymConfig = {
     "近隣駐車場",
     "駐輪場・バイク置き場あり",
   ],
+  // 男性限定・ジム掛け持ちプラン（月8回コース限定。通常価格は membership の月8回会員・男性）
+  dualGymOffer: {
+    price: "¥8,000",
+    priceTaxNote: "（税込 ¥8,800/月）",
+  },
   joinFee: "¥10,000",
   joinFeeTaxNote: "（税込 ¥11,000）",
   stats: [
