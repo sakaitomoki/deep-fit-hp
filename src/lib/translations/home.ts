@@ -306,7 +306,7 @@ export const home: Record<string, string> = {
   "初めては緊張しますよね💦": "It's natural to feel nervous your first time 💦",
   "分からないことは当日何でも聞いてください🥊✨": "Ask us anything on the day 🥊✨",
   "ご質問等ありましたらお気軽にお声掛けくださいね😊": "If you have any questions, feel free to reach out anytime 😊",
-  "秋のキャンペーン": "Autumn Campaign",
+  "期間限定キャンペーン": "Limited-Time Campaign",
   "今日が、": "Today is",
   "カラダ作りの始まり。": "the start of building your body.",
   "10月末までの期間限定。": "Limited time — until the end of October.",

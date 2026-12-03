@@ -365,7 +365,7 @@ function OpeningOfferSection() {
           variants={fadeInUp}
           className="opening-offer-section__header"
         >
-          <p className="opening-offer-section__eyebrow text-[24px]">{t("秋のキャンペーン")}</p>
+          <p className="opening-offer-section__eyebrow text-[24px]">{t("期間限定キャンペーン")}</p>
           <h2 className="opening-offer-section__title">
             {t("今日が、")}<br />
             {t("カラダ作りの始まり。")}
