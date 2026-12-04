@@ -542,7 +542,8 @@ function OpeningOfferSection() {
             </div>
             <p style={{ color: "#ffffff", fontSize: "clamp(15px,2vw,18px)", fontWeight: 800, marginTop: 10 }}>{t("ご入会いただくと全額返金！")}</p>
           </div>
-          <p style={{ color: "#A99C92", fontSize: 11, padding: "14px 20px 0", textAlign: "center" }}>{t("※入会後、体験料3,300円を全額返金いたします。")}</p>
+          <p style={{ color: "#A99C92", fontSize: 11, padding: "14px 20px 4px", textAlign: "center" }}>{t("※入会後、体験料3,300円を全額返金いたします。")}</p>
+          <p style={{ color: "#A99C92", fontSize: 11, padding: "0 20px 0", textAlign: "center" }}>{t("※3回体験の有効期限は1ヶ月です。")}</p>
           <div style={{ padding: "0 20px 20px" }}><PlanLineButton /></div>
         </motion.div>
 
