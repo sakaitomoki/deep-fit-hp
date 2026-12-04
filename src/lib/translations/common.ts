@@ -42,6 +42,7 @@ export const common: Record<string, string> = {
   "定休日": "Closed",
   "13:00 - 17:00（予約制）": "13:00 - 17:00 (by reservation)",
   "木曜日・祝日": "Thursdays & national holidays",
+  "木曜日・祝日（フリー開放あり）": "Thursdays & national holidays (open gym available)",
 
   // 404
   "ページが見つかりません": "Page Not Found",
