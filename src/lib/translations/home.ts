@@ -274,7 +274,6 @@ export const home: Record<string, string> = {
   "（税込 11,000円/月）": "(incl. tax ¥11,000/mo)",
   "※継続の縛りはありません。いつでも退会可能です。": "* No minimum commitment. Cancel anytime.",
   "今日": "Today",
-  "体験予約したいです！": "I'd like to book a trial!",
   "初めまして、ご連絡ありがとうございます😊✨": "Hi there, thanks so much for reaching out 😊✨",
   "体験のご予約ですね！ご希望の日時はありますか？😆": "A trial booking — great! Do you have a preferred date and time? 😆",
   "土曜の17時は空いてますか？": "Is Saturday at 17:00 available?",

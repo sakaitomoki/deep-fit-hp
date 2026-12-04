@@ -873,7 +873,7 @@ export default function Home() {
                     </div>
                     <div className="flex justify-end">
                       <div className="bg-[#06C755] text-white text-xs px-3 py-2 rounded-2xl rounded-tr-sm max-w-[78%]">
-                        {t("体験予約したいです！")}
+                        {t("体験希望")}
                       </div>
                     </div>
                     <div className="flex items-start gap-2">
