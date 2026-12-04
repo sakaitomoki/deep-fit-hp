@@ -36,7 +36,7 @@ export const common: Record<string, string> = {
   "　パーソナル": "  Personal",
   "　キッズ（月火水金）": "  Kids (Mon/Wed/Fri, Tue)",
   "土・日": "Sat & Sun",
-  "　土キッズ（親子）": "  Sat Kids (Parent & Child)",
+  "　親子クラス": "  Parent & Child Class",
   "　土パーソナル": "  Sat Personal",
   "　日パーソナル": "  Sun Personal",
   "定休日": "Closed",
