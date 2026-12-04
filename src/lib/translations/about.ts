@@ -97,7 +97,7 @@ export const about: Record<string, string> = {
   "一人ひとりのレベルに合わせて動きを調整できます。無理のない強度から、少しずつステップアップ。": "Movements can be adjusted to your level. Start at a comfortable intensity and build up gradually.",
   "サンドバッグの前でハイキックを放つ女性": "A woman throwing a high kick in front of a heavy bag",
   "パンチ・キックをミットやサンドバッグに打ち込む爽快感。ストレス発散にも。": "Enjoy the satisfying feel of punching and kicking pads or a heavy bag. A great way to relieve stress, too.",
-  "メディシンボールを持ってトレーニングする女性": "A woman training with a medicine ball",
+  "バトルロープに全力で取り組む女性": "A woman giving her all on the battle ropes",
   "ファンクショナルトレーニング": "Functional Training",
   "バトルロープやメディシンボールなどを使い、日常動作につながる全身の動きを鍛えます。": "Train your whole body with battle ropes, medicine balls, and more to support everyday movements.",
   "フィットネスクラスは事前予約なしで通えます": "No advance reservation needed for fitness classes",
