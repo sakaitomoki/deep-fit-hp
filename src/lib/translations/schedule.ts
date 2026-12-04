@@ -158,7 +158,7 @@ export const schedule: Record<string, string> = {
   "近隣駐車場": "Nearby parking",
   "駐輪場・バイク置き場あり": "Bicycle & motorbike parking available",
   "営業時間": "Hours",
-  "10:00 - 13:00 / 17:00 - 22:00（パーソナル 13:00 - 17:00）": "10:00 - 13:00 / 17:00 - 22:00 (Personal 13:00 - 17:00)",
+  "10:00 - 13:30 / 17:00 - 22:00（パーソナル 13:00 - 17:00）": "10:00 - 13:30 / 17:00 - 22:00 (Personal 13:00 - 17:00)",
   "定休日：": "Closed: ",
   "兵庫県尼崎市長洲東通1–9-25 2F": "2F, 1-9-25 Nagasu-higashidori, Amagasaki, Hyogo",
   "11,000円": "¥11,000",
