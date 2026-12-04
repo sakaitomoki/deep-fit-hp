@@ -5,6 +5,7 @@ import { ArrowRight, MessageCircle, CheckCircle2, Smartphone, Star, User } from 
 import { SiInstagram, SiLine } from "react-icons/si";
 import SEO from "@/components/SEO";
 import MenDualGymCard from "@/components/MenDualGymCard";
+import WomenTrialCatch from "@/components/WomenTrialCatch";
 import { gymConfig, seoConfig } from "@/lib/gymConfig";
 import { useT } from "@/lib/i18n";
 
@@ -534,7 +535,7 @@ function OpeningOfferSection() {
             <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
               <span style={{ background: "#ffffff", color: "#9B2C55", fontSize: 12, fontWeight: 900, padding: "4px 14px", borderRadius: 999, letterSpacing: "0.04em" }}>{t("👩 女性限定")}</span>
             </div>
-            <p style={{ color: "#ffffff", fontSize: "clamp(20px,3vw,26px)", fontWeight: 800, letterSpacing: "0.02em" }}>{t("じっくり通える")}</p>
+            <p style={{ color: "#ffffff", fontSize: "clamp(20px,3vw,26px)", fontWeight: 800, letterSpacing: "0.02em" }}><WomenTrialCatch /></p>
             <div className="flex items-baseline justify-center gap-2" style={{ marginTop: 4 }}>
               <span style={{ color: "#ffffff", fontSize: "clamp(28px,4vw,38px)", fontWeight: 900, fontFamily: "Oswald, sans-serif" }}>{t("3回体験")}</span>
               <span style={{ color: "#ffffff", fontSize: "clamp(38px,6vw,58px)", fontWeight: 900, fontFamily: "Oswald, sans-serif", textShadow: "0 2px 8px rgba(80,20,45,0.3)" }}>¥3,300</span>

@@ -47,7 +47,7 @@ export const home: Record<string, string> = {
   "女性限定": "Women Only",
   "🗓 9月・10月限定": "🗓 September & October Only",
   "👩 女性限定": "👩 Women Only",
-  "じっくり通える": "Take your time to settle in",
+  "ジムの雰囲気をもっと知りたい方へ": "For those who want to get a better feel for the gym",
   "3回体験": "3-Session Trial",
   "ご入会いただくと全額返金！": "Get a full refund when you join!",
   "※入会後、体験料3,300円を全額返金いたします。": "* The ¥3,300 trial fee is fully refunded after you enroll.",
