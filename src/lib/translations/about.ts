@@ -95,7 +95,7 @@ export const about: Record<string, string> = {
   "「体力に自信がない」と話す女性に、インストラクターが「途中で休んでも大丈夫ですよ」と声をかけるイラスト": "Illustration of an instructor reassuring a woman who lacks confidence in her fitness, saying, “It’s fine to take a break along the way.”",
   "体力に自信がない…": "“I’m not confident in my fitness…”",
   "一人ひとりのレベルに合わせて動きを調整できます。無理のない強度から、少しずつステップアップ。": "Movements can be adjusted to your level. Start at a comfortable intensity and build up gradually.",
-  "グローブをつけてパンチを打ち込む女性": "A woman throwing a punch while wearing boxing gloves",
+  "サンドバッグの前でハイキックを放つ女性": "A woman throwing a high kick in front of a heavy bag",
   "パンチ・キックをミットやサンドバッグに打ち込む爽快感。ストレス発散にも。": "Enjoy the satisfying feel of punching and kicking pads or a heavy bag. A great way to relieve stress, too.",
   "メディシンボールを持ってトレーニングする女性": "A woman training with a medicine ball",
   "ファンクショナルトレーニング": "Functional Training",

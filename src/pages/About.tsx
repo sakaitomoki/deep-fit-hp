@@ -45,7 +45,7 @@ const worries = [
 ];
 
 const conceptCards = [
-  { image: "/images/ig-reel-kick-yellow.webp", position: "center 28%", alt: "グローブをつけてパンチを打ち込む女性", title: "キックボクシング", text: "パンチ・キックをミットやサンドバッグに打ち込む爽快感。ストレス発散にも。" },
+  { image: "/images/about-concept-kick.webp", position: "20% center", alt: "サンドバッグの前でハイキックを放つ女性", title: "キックボクシング", text: "パンチ・キックをミットやサンドバッグに打ち込む爽快感。ストレス発散にも。" },
   { image: "/images/ig-reel-medball-pink.webp", position: "center 18%", alt: "メディシンボールを持ってトレーニングする女性", title: "ファンクショナルトレーニング", text: "バトルロープやメディシンボールなどを使い、日常動作につながる全身の動きを鍛えます。" },
 ];
 
