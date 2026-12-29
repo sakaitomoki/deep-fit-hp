@@ -1,15 +1,14 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
-import { motion, useScroll, useSpring } from "framer-motion";
-import { ArrowRight, MessageCircle, CheckCircle2, Smartphone, Star, User } from "lucide-react";
+import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
+import { ArrowRight, CheckCircle2, Smartphone, Star, User } from "lucide-react";
 import { SiInstagram, SiLine } from "react-icons/si";
 import SEO from "@/components/SEO";
+import LineDemo from "@/components/LineDemo";
 import MenDualGymCard from "@/components/MenDualGymCard";
 import WomenTrialCatch from "@/components/WomenTrialCatch";
 import { gymConfig, seoConfig } from "@/lib/gymConfig";
 import { useT } from "@/lib/i18n";
-
-const deepFitLogo = "/images/deepfit-logo-asset.webp";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
@@ -622,6 +621,7 @@ function OpeningOfferSection() {
 
 export default function Home() {
   const t = useT();
+  const reduceMotion = useReducedMotion();
   const heroRef = useRef<HTMLDivElement>(null);
   const videoRefA = useRef<HTMLVideoElement>(null);
   const videoRefB = useRef<HTMLVideoElement>(null);
@@ -852,77 +852,13 @@ export default function Home() {
             </motion.div>
 
             <motion.div
-              initial="hidden"
+              initial={reduceMotion ? false : "hidden"}
               whileInView="visible"
               viewport={{ once: true }}
-              variants={fadeInRight}
-              className="flex justify-center"
+              variants={reduceMotion ? undefined : fadeInRight}
+              className="flex min-w-0 justify-center"
             >
-              <div className="w-full max-w-sm">
-                <div className="bg-[#BEE3CD] rounded-3xl p-4 shadow-2xl">
-                  <div className="bg-[#06C755] rounded-2xl px-4 py-3 flex items-center gap-3 mb-3">
-                    <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden">
-                      <img src={deepFitLogo} alt="DEEP.FIT" className="w-full h-full object-contain p-0.5" />
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-sm">DEEP.FIT</p>
-                      <p className="text-white/70 text-xs">{t("公式アカウント")}</p>
-                    </div>
-                  </div>
-                  <div className="space-y-3 px-1">
-                    <div className="flex justify-center">
-                      <span className="bg-black/10 text-[#333]/50 text-[10px] px-3 py-0.5 rounded-full">{t("今日")}</span>
-                    </div>
-                    <div className="flex justify-end">
-                      <div className="bg-[#06C755] text-white text-xs px-3 py-2 rounded-2xl rounded-tr-sm max-w-[78%]">
-                        {t("体験希望")}
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <div className="w-7 h-7 rounded-full bg-white flex items-center justify-center shrink-0 mt-1 shadow-sm overflow-hidden">
-                        <img src={deepFitLogo} alt="DEEP.FIT" className="w-full h-full object-contain p-0.5" />
-                      </div>
-                      <div className="bg-white text-[#333] text-xs px-3 py-2.5 rounded-2xl rounded-tl-sm max-w-[85%] leading-relaxed shadow-sm space-y-1">
-                        <p>{t("初めまして、ご連絡ありがとうございます😊✨")}</p>
-                        <p>{t("体験のご予約ですね！ご希望の日時はありますか？😆")}</p>
-                      </div>
-                    </div>
-                    <div className="flex justify-end">
-                      <div className="bg-[#06C755] text-white text-xs px-3 py-2 rounded-2xl rounded-tr-sm max-w-[78%]">
-                        {t("土曜の17時は空いてますか？")}
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <div className="w-7 h-7 rounded-full bg-white flex items-center justify-center shrink-0 mt-1 shadow-sm overflow-hidden">
-                        <img src={deepFitLogo} alt="DEEP.FIT" className="w-full h-full object-contain p-0.5" />
-                      </div>
-                      <div className="bg-white text-[#333] text-xs px-3 py-2.5 rounded-2xl rounded-tl-sm max-w-[85%] leading-relaxed shadow-sm space-y-1">
-                        <p>{t("土曜17時〜、空いております✨😊")}</p>
-                        <p>{t("そちらでご予約承りますね！🙆‍♀️")}</p>
-                      </div>
-                    </div>
-                    <div className="flex justify-end">
-                      <div className="bg-[#06C755] text-white text-xs px-3 py-2 rounded-2xl rounded-tr-sm max-w-[78%]">
-                        {t("よろしくお願いします🙇‍♀️")}
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <div className="w-7 h-7 rounded-full bg-white flex items-center justify-center shrink-0 mt-1 shadow-sm overflow-hidden">
-                        <img src={deepFitLogo} alt="DEEP.FIT" className="w-full h-full object-contain p-0.5" />
-                      </div>
-                      <div className="bg-white text-[#333] text-xs px-3 py-2.5 rounded-2xl rounded-tl-sm max-w-[85%] leading-relaxed shadow-sm space-y-1">
-                        <p>{t("土曜17時でご予約承りました😊🎉 体験は無料です！")}</p>
-                        <p>{t("当日は動きやすい服装とお飲み物だけでOKです👟💧")}</p>
-                        <p>{t("ご質問等ありましたらお気軽にお声掛けくださいね😊 お待ちしています🥊")}</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-3 bg-white/60 rounded-full px-4 py-2 flex items-center gap-2">
-                    <MessageCircle className="w-4 h-4 text-[#06C755]/60" />
-                    <p className="text-[#333]/40 text-xs">{t("メッセージを入力...")}</p>
-                  </div>
-                </div>
-              </div>
+              <LineDemo />
             </motion.div>
           </div>
         </div>

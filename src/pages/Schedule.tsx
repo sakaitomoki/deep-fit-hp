@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { motion } from "framer-motion";
 import { Heart, Flame, Users, CheckCircle2, Star, Dumbbell, Zap, MapPin, ArrowRight } from "lucide-react";
 import { SiLine, SiInstagram } from "react-icons/si";
@@ -35,6 +36,7 @@ function PlanLineButton() {
 
 const classTypes = [
   {
+    id: "class-fitness",
     icon: Heart,
     title: "フィットネスクラス",
     subtitle: "Fitness Class",
@@ -45,6 +47,7 @@ const classTypes = [
     description: "有酸素運動とキックボクシングの要素を組み合わせた人気クラス。楽しく体を動かしながら、ダイエットや体力向上を目指せます。",
   },
   {
+    id: "class-personal",
     icon: Flame,
     title: "パーソナルトレーニング",
     subtitle: "Personal Training",
@@ -55,6 +58,7 @@ const classTypes = [
     description: "マンツーマンで目標に合わせたプログラムを提供。ダイエット、筋力アップ、技術向上など、一人ひとりに最適な指導を行います。",
   },
   {
+    id: "class-kids",
     icon: Users,
     title: "キッズクラス",
     subtitle: "Kids Class",
@@ -128,40 +132,157 @@ const scheduleBlocks: Record<string, ScheduleBlock[]> = {
 
 const TABLE_START = 6;
 const TABLE_END = 22;
-const TABLE_STEP = 0.5;
-const TABLE_ROW_COUNT = (TABLE_END - TABLE_START) / TABLE_STEP;
+const colorStyles: Record<ScheduleBlock["color"], { fill: string; ink: string; shadow: string }> = {
+  fitness: { fill: "#F5BC00", ink: "#22242A", shadow: "#0067C5" },
+  free: { fill: "#D1126E", ink: "#FFFFFF", shadow: "#F5BC00" },
+  personal: { fill: "#0067C5", ink: "#FFFFFF", shadow: "#F5BC00" },
+  kids: { fill: "#06A55A", ink: "#FFFFFF", shadow: "#F5BC00" },
+  oyako: { fill: "#F28C28", ink: "#FFFFFF", shadow: "#F5BC00" },
+  taiai: { fill: "#22242A", ink: "#FFFFFF", shadow: "#F5BC00" },
+  closed: { fill: "#E5E7EB", ink: "#22242A", shadow: "#F5BC00" },
+};
 
-type TableCell = { rowspan: number; block: ScheduleBlock } | "skip" | null;
-
-const tableGrid: TableCell[][] = Array.from({ length: TABLE_ROW_COUNT }, () =>
-  Array(dayOrder.length).fill(null)
-);
-
-dayOrder.forEach((day, ci) => {
-  scheduleBlocks[day].forEach((block) => {
-    const startRow = Math.round((block.start - TABLE_START) / TABLE_STEP);
-    const rowspan = Math.round((block.end - block.start) / TABLE_STEP);
-    tableGrid[startRow][ci] = { rowspan, block };
-    for (let r = startRow + 1; r < startRow + rowspan; r++) {
-      if (r < TABLE_ROW_COUNT) tableGrid[r][ci] = "skip";
-    }
-  });
-});
-
-const colorStyles: Record<string, { bg: string; text: string; border: string }> = {
-  free:     { bg: "bg-[#EDE8FB]", text: "text-[#5B3EBF]",  border: "border-[#7C5CDD]/40" },
-  fitness:  { bg: "bg-[#FFF0D6]", text: "text-[#C47F1A]",  border: "border-[#F2AC55]/50" },
-  personal: { bg: "bg-[#DDEEFF]", text: "text-[#2563A8]",  border: "border-[#4D90D9]/40" },
-  kids:     { bg: "bg-[#D6F5E0]", text: "text-[#1F7A3A]",  border: "border-[#4CAF50]/40" },
-  oyako:    { bg: "bg-[#FFE4F0]", text: "text-[#B5306A]",  border: "border-[#E05C8A]/40" },
-  taiai:    { bg: "bg-[#FFE0E0]", text: "text-[#C0392B]",  border: "border-[#E74C3C]/40" },
-  closed:   { bg: "bg-gray-100",  text: "text-gray-400",   border: "border-gray-200" },
+const dayNames = ["月曜", "火曜", "水曜", "木曜", "金曜", "土曜", "日曜"];
+const classDestinations: Partial<Record<ScheduleBlock["color"], string>> = {
+  fitness: "class-fitness", personal: "class-personal", kids: "class-kids", oyako: "class-kids",
 };
 
 function formatTime(h: number) {
   const hours = Math.floor(h);
   const mins = h % 1 === 0.5 ? "30" : "00";
   return `${hours}:${mins}`;
+}
+
+function ScheduleBoard() {
+  const t = useT();
+  const [selected, setSelected] = useState(() => (new Date().getDay() + 6) % 7);
+  const [mobile, setMobile] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches);
+  const [revealed, setRevealed] = useState<Set<number>>(() => new Set());
+  const [hovered, setHovered] = useState<ScheduleBlock["color"]>();
+  const [focused, setFocused] = useState<ScheduleBlock["color"]>();
+  const [pressed, setPressed] = useState<ScheduleBlock["color"]>();
+  const active = pressed ?? hovered ?? focused;
+  const selectionRef = useRef(selected);
+  selectionRef.current = selected;
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const panels = useRef<(HTMLDivElement | null)[]>([]);
+  const headings = useRef<(HTMLHeadingElement | null)[]>([]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const update = () => {
+      const element = document.activeElement;
+      if (media.matches) {
+        const index = panels.current.findIndex(panel => panel?.contains(element));
+        if (index >= 0) setSelected(index);
+      } else if (tabs.current.some(tab => tab === element)) {
+        headings.current[selectionRef.current]?.focus({ preventScroll: true });
+      }
+      setHovered(undefined);
+      setPressed(undefined);
+      setMobile(media.matches);
+    };
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const index = panels.current.indexOf(entry.target as HTMLDivElement);
+        if (index >= 0) setRevealed(previous => new Set(previous).add(index));
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.05 });
+    panels.current.forEach(panel => { if (panel) observer.observe(panel); });
+    return () => observer.disconnect();
+  }, []);
+
+  const selectDay = (index: number) => {
+    setSelected(index);
+    setRevealed(previous => new Set(previous).add(index));
+    setHovered(undefined);
+    setFocused(undefined);
+    setPressed(undefined);
+  };
+  const navigate = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let next: number;
+    switch (event.key) {
+      case "ArrowRight": case "ArrowDown": next = (index + 1) % 7; break;
+      case "ArrowLeft": case "ArrowUp": next = (index + 6) % 7; break;
+      case "Home": next = 0; break;
+      case "End": next = 6; break;
+      default: return;
+    }
+    event.preventDefault();
+    selectDay(next);
+    tabs.current[next]?.focus();
+  };
+
+  return (
+    <div className="schedule-timetable">
+      <div className="schedule-tabs" role="tablist" aria-label={t("時間割の曜日")} hidden={!mobile}>
+        {dayOrder.map((day, index) => (
+          <button key={day} ref={node => { tabs.current[index] = node; }} id={`schedule-tab-${day}`}
+            type="button" role="tab" aria-label={t(dayNames[index])} aria-selected={selected === index}
+            aria-controls={`schedule-day-${day}`} tabIndex={selected === index ? 0 : -1}
+            className="schedule-tab" onClick={() => selectDay(index)} onKeyDown={event => navigate(event, index)}>
+            {t(dayLabelsMap[day])}
+          </button>
+        ))}
+      </div>
+      <div className="schedule-board" data-active={active}>
+        <div className="schedule-times" aria-hidden="true">
+          {Array.from({ length: TABLE_END - TABLE_START + 1 }, (_, index) => (
+            <span key={index} className="schedule-tick" style={{ "--hour": index } as CSSProperties}>{formatTime(TABLE_START + index)}</span>
+          ))}
+        </div>
+        {dayOrder.map((day, index) => (
+          <div key={day} ref={node => { panels.current[index] = node; }} id={`schedule-day-${day}`}
+            role={mobile ? "tabpanel" : "group"} aria-labelledby={`schedule-${mobile ? "tab" : "heading"}-${day}`}
+            hidden={mobile && selected !== index} tabIndex={mobile ? 0 : undefined}
+            className={`schedule-day${revealed.has(index) ? " is-revealed" : ""}`}
+            style={{ "--day-delay": `${index * 0.06}s` } as CSSProperties}>
+            <h3 className="schedule-day-title" id={`schedule-heading-${day}`} tabIndex={-1}
+              ref={node => { headings.current[index] = node; }}>{mobile ? t(dayNames[index]) : t(dayLabelsMap[day])}</h3>
+            <div className="schedule-track" role="list">
+              {scheduleBlocks[day].map((block, blockIndex) => {
+                const colors = colorStyles[block.color];
+                const target = classDestinations[block.color];
+                const time = `${formatTime(block.start)}〜${formatTime(block.end)}`;
+                const Tag = target ? "a" : "div";
+                return (
+                  <div role="listitem" key={blockIndex}>
+                    <Tag href={target ? `#${target}` : undefined}
+                      aria-label={target ? `${t(dayNames[index])} ${time} ${t(block.label)}` : undefined}
+                      data-type={block.color}
+                      className={`schedule-block${block.end - block.start <= 1 ? " schedule-short" : ""}${block.end - block.start === 16 ? " schedule-full-day" : ""}${active ? active === block.color ? " is-related" : " is-dimmed" : ""}`}
+                      style={{ "--start": block.start - TABLE_START, "--span": block.end - block.start,
+                        "--block-bg": colors.fill, "--block-ink": colors.ink, "--block-shadow": colors.shadow } as CSSProperties}
+                      onPointerEnter={event => {
+                        if (event.pointerType !== "touch" && window.matchMedia("(hover: hover) and (pointer: fine)").matches) setHovered(block.color);
+                      }}
+                      onPointerLeave={() => { setHovered(undefined); setPressed(undefined); }}
+                      onPointerDown={() => setPressed(block.color)} onPointerUp={() => setPressed(undefined)}
+                      onPointerCancel={() => setPressed(undefined)}
+                      onFocus={event => { if (event.currentTarget.matches(":focus-visible")) setFocused(block.color); }} onBlur={() => setFocused(undefined)}>
+                      <span className="schedule-block-inner">
+                        <span className="schedule-name">{t(block.label)}</span>
+                        {block.sublabel && <span className="schedule-block-note">{t(block.sublabel)}</span>}
+                        <span className="schedule-time">{time}</span>
+                      </span>
+                    </Tag>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default function Schedule() {
@@ -221,6 +342,8 @@ export default function Schedule() {
               return (
                 <motion.div
                   key={i}
+                  id={cls.id}
+                  style={{ scrollMarginTop: "7rem" }}
                   variants={fadeInUp}
                   className="border border-gray-100 rounded-md p-7 bg-white"
                 >
@@ -254,66 +377,7 @@ export default function Schedule() {
             <h2 className="text-3xl sm:text-4xl font-bold text-[#4D5058]">{t("タイムスケジュール")}</h2>
           </motion.div>
 
-          {/* Schedule Table */}
-          <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
-            <table className="border-collapse w-full text-sm" style={{ minWidth: "560px" }}>
-              <thead>
-                <tr>
-                  <th className="border border-gray-200 bg-[#4D5058] text-white font-bold px-3 py-2 text-center w-16">{t("時間")}</th>
-                  {dayOrder.map((day) => (
-                    <th key={day} className="border border-gray-200 bg-[#4D5058] text-white font-bold px-3 py-2 text-center">
-                      {t(dayLabelsMap[day])}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {tableGrid.map((row, ri) => {
-                  const timeVal = TABLE_START + ri * TABLE_STEP;
-                  const isHour = timeVal % 1 === 0;
-                  return (
-                    <tr key={ri} className={isHour ? "" : "border-t-0"}>
-                      <td className={`border border-gray-200 bg-white text-right pr-2 text-xs font-medium whitespace-nowrap align-top pt-1 ${isHour ? "text-[#4D5058]/70" : "text-[#4D5058]/30"}`}>
-                        {formatTime(timeVal)}
-                      </td>
-                      {row.map((cell, ci) => {
-                        if (cell === "skip") return null;
-                        if (cell === null) {
-                          return <td key={ci} className={`border border-gray-100 bg-white ${isHour ? "border-t-gray-200" : ""}`} />;
-                        }
-                        const s = colorStyles[cell.block.color];
-                        return (
-                          <td
-                            key={ci}
-                            rowSpan={cell.rowspan}
-                            className={`border border-gray-200 text-center align-middle px-2 py-1 ${s.bg}`}
-                          >
-                            <p className={`font-bold text-xs leading-snug ${s.text}`}>{t(cell.block.label)}</p>
-                            {cell.block.sublabel && (
-                              <p className={`text-[10px] ${s.text} opacity-70`}>{t(cell.block.sublabel)}</p>
-                            )}
-                            <p className={`text-[10px] mt-0.5 ${s.text} opacity-60`}>
-                              {formatTime(cell.block.start)}〜{formatTime(cell.block.end)}
-                            </p>
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  );
-                })}
-                {/* 22:00 closing row */}
-                <tr>
-                  <td className="border border-gray-200 bg-white text-right pr-2 text-xs font-medium text-[#4D5058]/70 whitespace-nowrap align-top pt-1">
-                    22:00
-                  </td>
-
-                  {dayOrder.map((_, ci) => (
-                    <td key={ci} className="border border-gray-200 bg-white h-2" />
-                  ))}
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <ScheduleBoard />
 
           {/* Legend */}
           <div className="flex flex-wrap items-center gap-4 mt-5">
@@ -327,7 +391,7 @@ export default function Schedule() {
               { color: "closed",   label: "定休日" },
             ].map(({ color, label }) => (
               <div key={color} className="flex items-center gap-2">
-                <div className={`w-4 h-4 rounded border ${colorStyles[color].bg} ${colorStyles[color].border}`} />
+                <div className="w-4 h-4 shrink-0" style={{ background: colorStyles[color as ScheduleBlock["color"]].fill }} />
                 <span className="text-xs text-[#4D5058]/60">{t(label)}</span>
               </div>
             ))}
