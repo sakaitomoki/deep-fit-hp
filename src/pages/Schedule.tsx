@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { Heart, Flame, Users, CheckCircle2, Star, Dumbbell, Zap, MapPin, ArrowRight } from "lucide-react";
 import { SiLine, SiInstagram } from "react-icons/si";
@@ -155,36 +155,12 @@ function formatTime(h: number) {
 
 function ScheduleBoard() {
   const t = useT();
-  const [selected, setSelected] = useState(() => (new Date().getDay() + 6) % 7);
-  const [mobile, setMobile] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches);
   const [revealed, setRevealed] = useState<Set<number>>(() => new Set());
   const [hovered, setHovered] = useState<ScheduleBlock["color"]>();
   const [focused, setFocused] = useState<ScheduleBlock["color"]>();
   const [pressed, setPressed] = useState<ScheduleBlock["color"]>();
   const active = pressed ?? hovered ?? focused;
-  const selectionRef = useRef(selected);
-  selectionRef.current = selected;
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const panels = useRef<(HTMLDivElement | null)[]>([]);
-  const headings = useRef<(HTMLHeadingElement | null)[]>([]);
-
-  useEffect(() => {
-    const media = window.matchMedia("(max-width: 767px)");
-    const update = () => {
-      const element = document.activeElement;
-      if (media.matches) {
-        const index = panels.current.findIndex(panel => panel?.contains(element));
-        if (index >= 0) setSelected(index);
-      } else if (tabs.current.some(tab => tab === element)) {
-        headings.current[selectionRef.current]?.focus({ preventScroll: true });
-      }
-      setHovered(undefined);
-      setPressed(undefined);
-      setMobile(media.matches);
-    };
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
@@ -200,39 +176,8 @@ function ScheduleBoard() {
     return () => observer.disconnect();
   }, []);
 
-  const selectDay = (index: number) => {
-    setSelected(index);
-    setRevealed(previous => new Set(previous).add(index));
-    setHovered(undefined);
-    setFocused(undefined);
-    setPressed(undefined);
-  };
-  const navigate = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    let next: number;
-    switch (event.key) {
-      case "ArrowRight": case "ArrowDown": next = (index + 1) % 7; break;
-      case "ArrowLeft": case "ArrowUp": next = (index + 6) % 7; break;
-      case "Home": next = 0; break;
-      case "End": next = 6; break;
-      default: return;
-    }
-    event.preventDefault();
-    selectDay(next);
-    tabs.current[next]?.focus();
-  };
-
   return (
     <div className="schedule-timetable">
-      <div className="schedule-tabs" role="tablist" aria-label={t("時間割の曜日")} hidden={!mobile}>
-        {dayOrder.map((day, index) => (
-          <button key={day} ref={node => { tabs.current[index] = node; }} id={`schedule-tab-${day}`}
-            type="button" role="tab" aria-label={t(dayNames[index])} aria-selected={selected === index}
-            aria-controls={`schedule-day-${day}`} tabIndex={selected === index ? 0 : -1}
-            className="schedule-tab" onClick={() => selectDay(index)} onKeyDown={event => navigate(event, index)}>
-            {t(dayLabelsMap[day])}
-          </button>
-        ))}
-      </div>
       <div className="schedule-board" data-active={active}>
         <div className="schedule-times" aria-hidden="true">
           {Array.from({ length: TABLE_END - TABLE_START + 1 }, (_, index) => (
@@ -241,12 +186,10 @@ function ScheduleBoard() {
         </div>
         {dayOrder.map((day, index) => (
           <div key={day} ref={node => { panels.current[index] = node; }} id={`schedule-day-${day}`}
-            role={mobile ? "tabpanel" : "group"} aria-labelledby={`schedule-${mobile ? "tab" : "heading"}-${day}`}
-            hidden={mobile && selected !== index} tabIndex={mobile ? 0 : undefined}
+            role="group" aria-labelledby={`schedule-heading-${day}`}
             className={`schedule-day${revealed.has(index) ? " is-revealed" : ""}`}
             style={{ "--day-delay": `${index * 0.06}s` } as CSSProperties}>
-            <h3 className="schedule-day-title" id={`schedule-heading-${day}`} tabIndex={-1}
-              ref={node => { headings.current[index] = node; }}>{mobile ? t(dayNames[index]) : t(dayLabelsMap[day])}</h3>
+            <h3 className="schedule-day-title" id={`schedule-heading-${day}`} aria-label={t(dayNames[index])}>{t(dayLabelsMap[day])}</h3>
             <div className="schedule-track" role="list">
               {scheduleBlocks[day].map((block, blockIndex) => {
                 const colors = colorStyles[block.color];
