@@ -1,5 +1,5 @@
 import { Switch, Route, useLocation, Router as WouterRouter } from "wouter";
-import { useEffect, lazy, Suspense } from "react";
+import { useEffect, useState, useRef, lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "react-helmet-async";
 import { LanguageProvider } from "@/lib/i18n";
@@ -39,7 +39,7 @@ function ScrollToTop() {
     const timer = window.setInterval(() => {
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
+        el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
         window.clearInterval(timer);
       } else if (++tries >= 20) {
         window.clearInterval(timer);
@@ -68,6 +68,23 @@ function Router() {
 }
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuOpener = useRef<HTMLButtonElement | null>(null);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    menuOpener.current?.focus();
+  };
+  const toggleMenu = (opener: HTMLButtonElement) => {
+    if (menuOpen) closeMenu();
+    else { menuOpener.current = opener; setMenuOpen(true); }
+  };
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && menuOpen) closeMenu();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
   return (
     <HelmetProvider>
       <LanguageProvider>
@@ -75,12 +92,12 @@ function App() {
         <TooltipProvider>
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <ScrollToTop />
-            <Navigation />
-            <main className="pb-16 lg:pb-0 overflow-x-clip">
+            <Navigation mobileOpen={menuOpen} onMenuToggle={toggleMenu} onMenuClose={() => setMenuOpen(false)} />
+            <main className="overflow-x-clip">
               <Router />
             </main>
-            <Footer />
-            <MobileContactBar />
+            <div className="pb-[calc(70px+env(safe-area-inset-bottom))] lg:pb-0"><Footer /></div>
+            <MobileContactBar menuOpen={menuOpen} onMenuToggle={toggleMenu} />
           </WouterRouter>
           <Toaster />
         </TooltipProvider>

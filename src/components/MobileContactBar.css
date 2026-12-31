@@ -1,0 +1,11 @@
+.tk-mobile-bar { position: fixed; z-index: 50; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr 3fr 1fr; padding-bottom: env(safe-area-inset-bottom); border-top: 2px solid #22242A; background: #FFF; color: #22242A; font-family: 'Zen Kaku Gothic New',sans-serif; }
+.tk-mobile-bar > :is(a,button) { min-width: 0; min-height: 66px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin: 0; padding: 6px 2px; border: 0; background: #FFF; color: #22242A; font-size: 12px; line-height: 1.2; font-weight: 900; text-decoration: none; text-align: center; }
+.tk-mobile-bar svg { flex: none; display: block; width: 21px; height: 21px; }
+.tk-mobile-bar > .tk-mobile-bar-line { margin: 5px 4px; min-height: 56px; border-radius: 999px; background: linear-gradient(180deg,#12D466,#06C755 45%,#04AE49); color: #FFF; box-shadow: inset 0 1px 0 #ffffff73,0 3px 8px #005f2833; }
+.tk-mobile-bar .tk-mobile-hint { font-size: 11px; line-height: 1.3; }
+.tk-mobile-bar .tk-mobile-action { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 14px; }
+.tk-mobile-bar .tk-mobile-action svg { width: 18px; height: 18px; }
+.tk-mobile-bar > :is(a,button):focus-visible { outline: 3px solid currentColor; outline-offset: -5px; }
+.tk-mobile-bar > :is(a,button):active { filter: brightness(.92); }
+@media (min-width: 1024px) { .tk-mobile-bar { display: none; } }
+@media (max-width: 359px) { .tk-mobile-bar .tk-mobile-hint { font-size: 10px; } .tk-mobile-bar .tk-mobile-action { font-size: 12px; gap: 3px; } }

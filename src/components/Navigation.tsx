@@ -41,9 +41,8 @@ function LangToggle({ className = "" }: { className?: string }) {
   );
 }
 
-export default function Navigation() {
+export default function Navigation({ mobileOpen, onMenuToggle, onMenuClose }: { mobileOpen: boolean; onMenuToggle: (opener: HTMLButtonElement) => void; onMenuClose: () => void }) {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [location] = useLocation();
   const t = useT();
 
@@ -54,13 +53,13 @@ export default function Navigation() {
   }, []);
 
   useEffect(() => {
-    setMobileOpen(false);
+    onMenuClose();
   }, [location]);
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
+        (scrolled || location === "/")
           ? "bg-black/52 backdrop-blur-md"
           : "bg-transparent"
       }`}
@@ -117,7 +116,9 @@ export default function Navigation() {
             <button
               data-testid="button-mobile-menu"
               aria-label={t("メニュー")}
-              onClick={() => setMobileOpen(!mobileOpen)}
+              onClick={event => onMenuToggle(event.currentTarget)}
+              aria-expanded={mobileOpen}
+              aria-controls="site-mobile-menu"
               className="xl:hidden text-white/70 hover:text-white p-1.5 rounded"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -133,7 +134,8 @@ export default function Navigation() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: "easeInOut" }}
-            className="xl:hidden bg-black/80 backdrop-blur-md border-t border-white/8 overflow-hidden"
+            id="site-mobile-menu"
+            className="xl:hidden bg-black/95 backdrop-blur-md border-t border-white/8 overflow-y-auto max-h-[calc(100dvh-130px-env(safe-area-inset-bottom))]"
           >
             <div className="px-4 py-3 space-y-0.5">
               {navLinks.map((link) => {
@@ -143,6 +145,7 @@ export default function Navigation() {
                     key={link.href}
                     href={link.href}
                     data-testid={`link-mobile-${link.href.replace("/", "") || "home"}`}
+                    onClick={onMenuClose}
                     className={`block px-4 py-2.5 rounded text-sm font-medium transition-all ${
                       isActive
                         ? "text-[#EAA53B]"

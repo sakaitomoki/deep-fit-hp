@@ -132,64 +132,10 @@ const websiteJsonLd = {
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "運動経験がなくても大丈夫ですか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "はい。むしろ未経験から始める方が多いです。DEEP.FITでは、運動が久しぶりの方や未経験の方も多く通われています。メニューは一人ひとりのレベルに合わせて調整できるので、体力に自信がない方も安心して始められます。",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "サーキットトレーニングとはどんな内容ですか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "有酸素運動とキックボクシングの動きを組み合わせた、30分で全身を動かすトレーニングです。DEEP.FITのサーキットトレーニングは、楽しみながらダイエットや体力アップを目指せる内容になっています。初心者や運動が久しぶりの方でも自分のペースで取り組めるので、無理なく続けやすいのが特徴です。",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "女性一人でも通いやすいですか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "はい。女性一人でも通いやすい雰囲気です。実際におひとりで通われている方も多く、和気藹々としながらも無理に人に合わせすぎない空気があります。「格闘技ジムは少し不安」という方にも入りやすい環境です。",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "体験当日は何を持っていけばいいですか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "動きやすい服装だけで大丈夫です。タオル・飲み物があると快適ですが、手ぶらでも対応できます。グローブなどの道具は不要ですが、ミットやサンドバックを打つ際は、バンテージや軍手などを持参いただくことをお勧めします。",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "どれくらいで効果を実感できますか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "目安としては、1〜3か月ほどで何らかの変化を感じる方が多いです。まずは「疲れにくくなった」「気分が軽くなった」といった変化を感じやすく、見た目の変化はその後少しずつ出てきます。DEEP.FITでは、それぞれのペースで無理なく楽しく続けられることを大切にしています。",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "子どもを連れて行っても大丈夫ですか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "はい、お子さま連れについてもお気軽にご相談ください。お子さま同伴のみならず、キッズクラスのご用意もあり、ご家庭の状況に合わせて通い方をご案内しています。気になることがあれば事前にLINEでご相談いただけます。",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "退会はいつでもできますか？",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "はい。月単位でいつでも退会でき、違約金や解約手数料もありません。なお、割引価格の「DEEPプラス会員」は1年以上の継続を前提としたプランです。休会制度はご用意しておりませんのでご了承ください。ライフスタイルの変化があっても、退会のご連絡をいただければスムーズに対応します。",
-      },
-    },
-  ],
+  mainEntity: JSON.parse(readFileSync(new URL("../src/lib/homeFaq.json", import.meta.url), "utf-8")).map(({ question, answer }) => ({
+    "@type": "Question", name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
 };
 
 const organizationJsonLd = {
