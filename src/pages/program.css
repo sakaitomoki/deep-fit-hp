@@ -1,0 +1,33 @@
+.tk-home.tk-page.tk-program .page-hero { background: var(--blue); color: white; }
+.tk-home.tk-page.tk-program .page-hero-media video, .tk-home.tk-page.tk-program .page-hero-media img { object-position: 65% center; }
+.tk-home.tk-page.tk-program .program-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+.tk-home.tk-page.tk-program .program-item { background: var(--yellow); min-width: 0; }
+.tk-home.tk-page.tk-program .program-item-1 { background: var(--pink); color: white; }
+.tk-home.tk-page.tk-program .program-item-2 { background: var(--blue); color: white; }
+.tk-home.tk-page.tk-program .program-photo img { width: 100%; height: auto; aspect-ratio: 2/3; object-fit: cover; }
+.tk-home.tk-page.tk-program .program-copy { padding: clamp(20px,2.5vw,40px); }
+.tk-home.tk-page.tk-program .program-number { font: 400 54px/1 var(--display); opacity: .7; margin-bottom: 32px; }
+.tk-home.tk-page.tk-program .program-english { font-size: 14px; font-weight: 900; margin-bottom: 8px; }
+.tk-home.tk-page.tk-program .program-copy h3 { font: 400 clamp(23px,2.5vw,38px)/1.5 var(--display); letter-spacing: -.05em; margin-bottom: 20px; }
+.tk-home.tk-page.tk-program .program-copy > p:last-child { font-size: 16px; }
+.tk-home.tk-page.tk-program .program-pricing { background: var(--yellow); }
+.tk-home.tk-page.tk-program .program-pricing .page-split { align-items: start; }
+.tk-home.tk-page.tk-program .program-pricing h3 { font: 400 clamp(28px,3vw,42px)/1.5 var(--display); margin-bottom: 24px; }
+.tk-home.tk-page.tk-program .program-booking { background: white; padding: clamp(24px,4vw,56px); box-shadow: 12px 12px 0 var(--ink); }
+.tk-home.tk-page.tk-program .program-booking .tk-line-button { font-size: 18px; }
+.tk-home.tk-page.tk-program .program-help { margin-block: 24px; }
+@media (max-width: 900px) {
+  .tk-home.tk-page.tk-program .program-list { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  .tk-home.tk-page.tk-program .program-item { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .tk-home.tk-page.tk-program .program-copy { align-self: center; }
+}
+@media (max-width: 600px) {
+  .tk-home.tk-page.tk-program .program-item { grid-template-columns: minmax(0,1fr); }
+  .tk-home.tk-page.tk-program .program-copy { padding: 28px 24px; }
+  .tk-home.tk-page.tk-program .program-copy h3 { font-size: 30px; }
+  .tk-home.tk-page.tk-program .program-number { margin-bottom: 20px; }
+  .tk-home.tk-page.tk-program .program-booking { box-shadow: 7px 7px 0 var(--ink); padding: 24px 20px; }
+  .tk-home.tk-page.tk-program .program-booking .tk-line-button { font-size: 16px; width: 100%; padding: 12px 54px 12px 12px; }
+}
+
+.tk-home.tk-page.tk-program .page-hero .tk-line-button:focus-visible { outline-color: white; }

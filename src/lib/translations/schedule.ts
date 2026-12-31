@@ -1,16 +1,8 @@
-// English translations for the schedule page. Keys are exact Japanese source strings.
+// English translations. Keys match Japanese source strings.
 export const schedule: Record<string, string> = {
   "・": " / ",
-  // SEO
-  "クラス紹介｜サーキットトレーニング・初心者向けフィットネス・パーソナル・キッズ｜DEEP.FIT 尼崎":
-    "Classes & Pricing | Circuit Training, Beginner Fitness, Personal Training & Kids | DEEP.FIT Amagasaki",
-  "DEEP.FITのクラス紹介ページです。30分のサーキットトレーニングを中心に、初心者向けフィットネス、パーソナルトレーニング、キッズクラスなど、目的に合わせて選べるクラスをご案内します。":
-    "This is DEEP.FIT's class introduction page. Centered on 30-minute circuit training, we offer beginner-friendly fitness, personal training, and kids classes to fit your goals.",
-
-  // Hero
-  "初心者向けフィットネス・パーソナル・キッズクラス": "Beginner-Friendly Fitness, Personal Training & Kids Classes",
-
-  // Class types
+  "クラス紹介｜サーキットトレーニング・初心者向けフィットネス・パーソナル・キッズ｜DEEP.FIT 尼崎": "Classes & Pricing | Circuit Training, Beginner Fitness, Personal Training & Kids | DEEP.FIT Amagasaki",
+  "DEEP.FITのクラス紹介ページです。30分のサーキットトレーニングを中心に、初心者向けフィットネス、パーソナルトレーニング、キッズクラスなど、目的に合わせて選べるクラスをご案内します。": "This is DEEP.FIT's class introduction page. Centered on 30-minute circuit training, we offer beginner-friendly fitness, personal training, and kids classes to fit your goals.",
   "クラス紹介": "Our Classes",
   "フィットネスクラス": "Fitness Class",
   "パーソナルトレーニング": "Personal Training",
@@ -20,14 +12,9 @@ export const schedule: Record<string, string> = {
   "通常営業時間内": "During regular hours",
   "予約制": "By reservation",
   "60分": "60 min",
-  "有酸素運動とキックボクシングの要素を組み合わせた人気クラス。楽しく体を動かしながら、ダイエットや体力向上を目指せます。":
-    "A popular class combining cardio with kickboxing elements. Move your body and have fun while working toward weight loss and better fitness.",
-  "マンツーマンで目標に合わせたプログラムを提供。ダイエット、筋力アップ、技術向上など、一人ひとりに最適な指導を行います。":
-    "One-on-one programs tailored to your goals. We provide the best guidance for each person, whether it's weight loss, strength gain, or skill improvement.",
-  "お子様向けの楽しいクラス。月・水・金曜15:00〜17:00、火曜15:00〜18:00に実施。土曜14:00〜15:00は保護者も一緒に参加できる「親子キッズクラス」も開催しています。":
-    "A fun class for kids. Held Mon/Wed/Fri 15:00–17:00 and Tue 15:00–18:00. On Sat 14:00–15:00 we also run a \"Parent & Kids Class\" that parents can join too.",
-
-  // Day labels
+  "有酸素運動とキックボクシングの要素を組み合わせた人気クラス。楽しく体を動かしながら、ダイエットや体力向上を目指せます。": "A popular class combining cardio with kickboxing elements. Move your body and have fun while working toward weight loss and better fitness.",
+  "マンツーマンで目標に合わせたプログラムを提供。ダイエット、筋力アップ、技術向上など、一人ひとりに最適な指導を行います。": "One-on-one programs tailored to your goals. We provide the best guidance for each person, whether it's weight loss, strength gain, or skill improvement.",
+  "お子様向けの楽しいクラス。月・水・金曜15:00〜17:00、火曜15:00〜18:00に実施。土曜14:00〜15:00は保護者も一緒に参加できる「親子キッズクラス」も開催しています。": "A fun class for kids. Held Mon/Wed/Fri 15:00–17:00 and Tue 15:00–18:00. On Sat 14:00–15:00 we also run a \"Parent & Kids Class\" that parents can join too.",
   "月": "Mon",
   "火": "Tue",
   "水": "Wed",
@@ -35,8 +22,6 @@ export const schedule: Record<string, string> = {
   "金": "Fri",
   "土": "Sat",
   "日": "Sun",
-
-  // Schedule table
   "タイムスケジュール": "Weekly Schedule",
   "時間": "Time",
   "フリー": "Free Time",
@@ -45,20 +30,11 @@ export const schedule: Record<string, string> = {
   "親子キッズクラス": "Parent & Kids Class",
   "サーキット・対人": "Circuit / Sparring",
   "ドロップイン可": "Drop-in OK",
-
-  // Legend
   "フリー（会員様の同伴のみドロップイン可・1回1,100円）": "Free Time (drop-in with a member only, ¥1,100/visit)",
   "パーソナル（予約制）": "Personal (by reservation)",
   "対人クラス（ドロップイン可・1回1,100円）": "Sparring Class (drop-in OK, ¥1,100/visit)",
   "定休日": "Closed",
-  "※ フリーは会員様の同伴のみドロップイン可能なジム開放時間です。対人クラスもドロップイン可（各1回1,100円）。パーソナルトレーニングは要予約。キッズクラスは月・水・金曜15:00〜17:00・火曜15:00〜18:00・土曜14:00〜15:00（親子キッズクラス）。祝日定休。":
-    "* Free Time is open-gym time available as a drop-in only when accompanied by a member. Sparring classes also allow drop-ins (¥1,100 each). Personal training requires a reservation. Kids classes run Mon/Wed/Fri 15:00–17:00, Tue 15:00–18:00, and Sat 14:00–15:00 (Parent & Kids Class). Closed on national holidays.",
-
-  // Campaign and shared pricing copy
-  "過去最大キャンペーン": "Our Biggest Campaign Ever",
-  "夏までに変わる。": "Change by summer.",
-  "5大特典": "5 Big Perks",
-  "5月7日〜7月31日の期間限定。まずは無料体験から気軽にどうぞ。": "Limited time from May 7 to July 31. Start with a free trial lesson.",
+  "※ フリーは会員様の同伴のみドロップイン可能なジム開放時間です。対人クラスもドロップイン可（各1回1,100円）。パーソナルトレーニングは要予約。キッズクラスは月・水・金曜15:00〜17:00・火曜15:00〜18:00・土曜14:00〜15:00（親子キッズクラス）。祝日定休。": "* Free Time is open-gym time available as a drop-in only when accompanied by a member. Sparring classes also allow drop-ins (¥1,100 each). Personal training requires a reservation. Kids classes run Mon/Wed/Fri 15:00–17:00, Tue 15:00–18:00, and Sat 14:00–15:00 (Parent & Kids Class). Closed on national holidays.",
   "特典①": "Perk 1",
   "特典②": "Perk 2",
   "特典③": "Perk 3",
@@ -67,12 +43,8 @@ export const schedule: Record<string, string> = {
   "特典④": "Perk 4",
   "翌月会費": "Next month's dues",
   "通常 2,000円": "Normally ¥2,000",
-  "通常 10,000円": "Normally ¥10,000",
-  "女性 11,000円 / 男性 13,200円": "Women ¥11,000 / Men ¥13,200",
   "無料": "Free",
-  "特典⑤": "Perk 5",
   "当日入会限定": "Same-day enrollment only",
-  "※先着50名限定": "* Limited to the first 50 people",
   "女性フルタイム": "Women Full Time",
   "通常": "Normally",
   "が": "→",
@@ -81,17 +53,8 @@ export const schedule: Record<string, string> = {
   "男性フルタイム": "Men Full Time",
   "継続縛りなし・いつでも退会可": "No minimum commitment — cancel anytime",
   "最大": "Up to",
-  "24,000円": "¥24,000",
-  "LINEで体験予約する": "Book a Trial via LINE",
   "LINEで相談する": "Chat with us on LINE",
-  "体験後、当日入会でキャンペーン適用　※キャンペーンは予告なく終了する場合があります":
-    "Campaign applies with same-day enrollment after your trial. * The campaign may end without notice.",
-
-  // Pricing
-  "（税込）　※税込み価格で表示": "(tax incl.)  * All prices shown include tax",
-  "　※価格は税抜表記です": "  * Prices shown are tax-excluded",
-  "女性会員": "Women's Membership",
-  "男性会員": "Men's Membership",
+  "体験後、当日入会でキャンペーン適用　※キャンペーンは予告なく終了する場合があります": "Campaign applies with same-day enrollment after your trial. * The campaign may end without notice.",
   "フルタイム会員": "Full Time Member",
   "DEEPスタンダード会員": "DEEP Standard Member",
   "月8回会員": "8 Times/Month Member",
@@ -113,7 +76,6 @@ export const schedule: Record<string, string> = {
   "半年以上継続の方限定・通い放題": "Members of 6+ months only · Unlimited visits",
   "DEEPライト会員": "DEEP Light Member",
   "スタンダードコース": "Standard Course",
-  "＼ 縛りなしで気軽に ／": "No commitment, join anytime",
   "フルタイム": "Full Time",
   "月8回": "8 Times/Month",
   "※継続の縛りはありません。いつでも退会可能です。": "* No minimum commitment. Cancel anytime.",
@@ -134,15 +96,10 @@ export const schedule: Record<string, string> = {
   "2名まで / 月": "up to 2 people / month",
   "完全マンツーマン・予約制": "Fully one-on-one, by reservation",
   "/ 1セッション": "/ session",
-  "ペアでも同料金（税込）": "Same price for pairs (tax incl.)",
   "ペアでも同料金": "Same price for pairs",
   "（税込）": "(tax incl.)",
   "体験レッスン": "Trial Lesson",
-  "Trial Lesson　※初回限り・要予約": "Trial Lesson  * First time only, reservation required",
-  "インスタフォロワー限定": "Instagram followers only",
   "LINEで体験予約（おすすめ）": "Book a Trial via LINE (Recommended)",
-
-  // Equipment & Access
   "充実の設備": "Well-Equipped Facility",
   "DEEP.FITの個室スミスマシン設備（パワーラック・ケーブル完備）": "DEEP.FIT's private Smith machine room (power rack & cables included)",
   "オールインワン スミスマシン": "All-in-One Smith Machine",
@@ -159,4 +116,27 @@ export const schedule: Record<string, string> = {
   "9,900円": "¥9,900",
   "13,200円": "¥13,200",
   "12,100円": "¥12,100",
+  "フィットネス・": "Fitness,",
+  "パーソナル・": "Personal Training &",
+  "自分に合う通い方を、体験で見つけよう。女性も、運動が久しぶりの方も歓迎です。": "Find your own way to train with a trial visit. Women and those returning to exercise are welcome.",
+  "DEEP.FITのキックボクシングトレーニング": "Kickboxing training at DEEP.FIT",
+  "このページのご案内": "On this page",
+  "時間割を見る": "See the timetable",
+  "表示価格はすべて税込です。通うペースに合わせてお選びください。": "All prices include tax. Choose a plan that fits your pace.",
+  "ドロップイン": "Drop-in",
+  "フリーは会員様の同伴のみ。対人クラスも参加できます。": "Open gym drop-ins require a member to accompany you. Drop-ins are also welcome at sparring classes.",
+  "/ 1回（税込）": "/ visit (tax included)",
+  "気になることは、": "Your questions,",
+  "来る前に。": "answered before you visit.",
+  "はじめてでも、女性ひとりでも大丈夫？": "Can I join as a beginner or a woman on my own?",
+  "パーソナルの予約は必要ですか？": "Do I need to book personal training?",
+  "パーソナルトレーニングは予約制です。ご希望の日時をLINEでご相談ください。": "Personal training requires a reservation. Contact us on LINE with your preferred date and time.",
+  "フリー・対人クラスの参加について": "How do open gym and sparring drop-ins work?",
+  "フリーは会員様の同伴のみドロップイン可能です。対人クラスもドロップイン可。料金は各1回1,100円（税込）です。": "Open gym drop-ins require a member to accompany you. Sparring classes also accept drop-ins. Each costs ¥1,100 per visit, tax included.",
+  "定休日はいつですか？": "When is the gym closed?",
+  "持ちものは何ですか？": "What should I bring?",
+  "動きやすい服装・タオル・飲み物。グローブは無料で貸し出しています。": "Bring comfortable workout clothes, a towel and a drink. Gloves are available to borrow free of charge.",
+  "まずは、体験から。": "Start with a trial.",
+  "インスタフォローで体験無料": "Follow us on Instagram for a free trial",
+  "※初回限り・要予約": "First visit only. Reservation required."
 };

@@ -1,23 +1,10 @@
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { Award, Medal } from "lucide-react";
 import SEO from "@/components/SEO";
-import { seoConfig, gymConfig } from "@/lib/gymConfig";
-import { useT } from "@/lib/i18n";
-
-const fadeInUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] } },
-};
-
-const fadeInLeft = {
-  hidden: { opacity: 0, x: -60 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] } },
-};
-
-const fadeInRight = {
-  hidden: { opacity: 0, x: 60 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] } },
-};
+import { Heading, LineButton } from "@/components/home/ui";
+import { seoConfig } from "@/lib/gymConfig";
+import { useLang, useT } from "@/lib/i18n";
+import "./instructors.css";
 
 const instructors = [
   {
@@ -33,7 +20,7 @@ const instructors = [
       "フィットネス指導歴10年以上",
     ],
     image: "/images/instructor-sakai.webp",
-    aspect: "aspect-[2/3]",
+    width: 803, height: 1698,
   },
   {
     nameJa: "natuki",
@@ -47,7 +34,7 @@ const instructors = [
       "フィットネスインストラクター資格保有",
     ],
     image: "/images/instructor-natsuki.webp",
-    aspect: "aspect-[2/3]",
+    width: 1046, height: 1565,
   },
   {
     nameJa: "森田 陸斗",
@@ -61,157 +48,61 @@ const instructors = [
       "プロ戦績 10戦6勝",
     ],
     image: "/images/instructor-morita.webp",
-    aspect: "aspect-[2/3]",
+    width: 1045, height: 1567,
   },
 ];
 
 export default function Instructors() {
   const t = useT();
-  return (
-    <>
-      <SEO title={seoConfig.pages.instructors.title} description={seoConfig.pages.instructors.description} path="/instructors" />
+  const { lang } = useLang();
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("tk-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .08 });
+    root.current?.querySelectorAll("[data-reveal]").forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+  return <>
+    <SEO title={seoConfig.pages.instructors.title} description={seoConfig.pages.instructors.description} path="/instructors" />
+    <div className="tk-instructors" ref={root} lang={lang}>
+      <section className="instructors-hero">
+        <img className="hero-photo" src="/images/class-personal.webp" alt="" width={1200} height={840} />
+        <img className="hero-decoration" src="/images/instructors-hero-bg.webp" alt="" width={1200} height={800} />
+        <div className="page-container" data-reveal><p className="eyebrow">Our Instructors</p><h1>{t("インストラクター紹介")}</h1><p className="hero-lead">{t("経験豊富なインストラクターが、あなたの目標達成を全力でサポートします。")}</p></div>
+      </section>
 
-      {/* Hero */}
-      <div className="relative overflow-hidden" style={{ height: "52vh", minHeight: "400px" }}>
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/class-personal.webp')" }} />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(30,32,37,0.92) 40%, rgba(30,32,37,0.65) 100%)" }} />
-
-        <div className="absolute left-0 top-0 h-full w-1 bg-[#F2AC55]" />
-
-        <div className="absolute right-0 top-0 h-full w-1/2 flex items-center justify-center opacity-[0.06] pointer-events-none select-none">
-          <img src="/images/instructors-hero-bg.webp" alt="" width={400} height={400} className="w-4/5 object-contain" />
-        </div>
-
-        <div className="relative z-10 h-full flex flex-col justify-center pl-10 sm:pl-20 lg:pl-32 max-w-7xl mx-auto w-full">
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.55 }}
-            className="text-[#F2AC55] text-xs tracking-[0.4em] uppercase mb-4 font-medium"
-          >
-            Our Instructors
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.65 }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight"
-          >
-            {t("インストラクター紹介")}
-          </motion.h1>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ delay: 0.5, duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number] }}
-            className="h-[2px] w-16 bg-[#F2AC55] origin-left"
-          />
-        </div>
-      </div>
-
-      {/* Instructors List */}
-      <section className="py-20 lg:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-20 lg:space-y-28">
-            {instructors.map((inst, i) => {
-              const isEven = i % 2 === 1;
-              return (
-                <div key={i} className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-                  <motion.div
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={isEven ? fadeInRight : fadeInLeft}
-                    className={`${isEven ? "lg:order-2" : ""} relative`}
-                    data-testid={`img-instructor-${i}`}
-                  >
-                    <div className={`relative rounded-md overflow-hidden ${inst.aspect ?? "aspect-[4/3]"}`}>
-                      <img
-                        src={inst.image}
-                        alt={t("DEEP.FITインストラクター") + " " + t(inst.nameJa) + "（" + t(inst.role) + "）"}
-                        loading="lazy"
-                        className="w-full h-full object-cover object-top"
-                      />
-                      <div className="absolute bottom-0 left-0 right-0 bg-[#4D5058]/80 backdrop-blur-sm px-5 py-4">
-                        <p className="text-[#F2AC55] text-xs tracking-wider font-medium">{inst.nameEn}</p>
-                        <p className="text-white/60 text-xs">{t(inst.role)}</p>
-                      </div>
-                    </div>
-                  </motion.div>
-
-                  <motion.div
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={isEven ? fadeInLeft : fadeInRight}
-                    className={isEven ? "lg:order-1" : ""}
-                  >
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {inst.specialties.map((s, j) => (
-                        <span key={j} className="bg-[#F2AC55]/10 text-[#D99A40] text-xs px-3 py-1 rounded-full font-medium">
-                          {t(s)}
-                        </span>
-                      ))}
-                    </div>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-[#4D5058] mb-1">{t(inst.nameJa)}</h2>
-                    <p className="text-[#4D5058]/60 text-sm mb-2">{t(inst.role)}</p>
-                    <div className="flex items-center gap-2 mb-5">
-                      <Medal className="w-4 h-4 text-[#F2AC55]" />
-                      <span className="text-[#4D5058]/70 text-sm">{t(inst.record)}</span>
-                    </div>
-                    <p className="text-[#4D5058]/70 text-sm leading-relaxed mb-6">{t(inst.bio)}</p>
-                    <div className="bg-[#FAF5EE] rounded-md p-5">
-                      <h3 className="flex items-center gap-2 font-bold text-[#4D5058] text-sm mb-3">
-                        <Award className="w-4 h-4 text-[#F2AC55]" />
-                        {t("主な実績")}
-                      </h3>
-                      <ul className="space-y-2">
-                        {inst.achievements.map((a, j) => (
-                          <li key={j} className="flex items-center gap-2 text-sm text-[#4D5058]/70">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#F2AC55] shrink-0" />
-                            {t(a)}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </motion.div>
-                </div>
-              );
-            })}
+      <div className="trainer-list">{instructors.map((inst, i) => <section className={`trainer trainer-${i}`} key={inst.nameEn} aria-labelledby={`trainer-${i}-title`}>
+        <div className="trainer-field" aria-hidden="true" /><span className="trainer-name" aria-hidden="true">{inst.nameEn}</span>
+        <div className="page-container trainer-layout">
+          <figure className="trainer-portrait" data-testid={`img-instructor-${i}`} data-reveal>
+            <img src={inst.image} width={inst.width} height={inst.height} alt={t("DEEP.FITインストラクター") + " " + t(inst.nameJa) + "（" + t(inst.role) + "）"} loading="lazy" />
+            <figcaption><span>{inst.nameEn}</span><span>{t(inst.role)}</span></figcaption>
+          </figure>
+          <div className="trainer-copy" data-reveal>
+            <p className="trainer-index">TRAINER / {String(i + 1).padStart(2, "0")}</p>
+            <ul className="specialties">{inst.specialties.map(item => <li key={item}>{t(item)}</li>)}</ul>
+            <h2 id={`trainer-${i}-title`}>{t(inst.nameJa)}</h2><p className="trainer-role">{t(inst.role)}</p>
+            <p className="trainer-record"><Medal aria-hidden="true" />{t(inst.record)}</p>
+            <p className="trainer-bio">{t(inst.bio)}</p>
+            <div className="achievements"><h3><Award aria-hidden="true" />{t("主な実績")}</h3><ul>{inst.achievements.map(item => <li key={item}>{t(item)}</li>)}</ul></div>
           </div>
         </div>
-      </section>
+      </section>)}</div>
 
-      {/* CTA */}
-      <section
-        className="py-20 lg:py-24 relative overflow-hidden"
-        style={{ background: "linear-gradient(135deg, #D99A40 0%, #F2AC55 50%, #E8954A 100%)" }}
-      >
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "repeating-linear-gradient(45deg, white 0, white 1px, transparent 0, transparent 20px)" }} />
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeInUp}
-          className="max-w-3xl mx-auto px-4 text-center relative z-10"
-        >
-          <p className="text-white/80 text-xs tracking-[0.3em] uppercase mb-3">Join Us</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            {t("一緒にトレーニングしませんか？")}
-          </h2>
-          <p className="text-white/80 text-sm mb-8">
-            {t("経験豊富なインストラクターが、あなたの目標達成を全力でサポートします。")}
-          </p>
-          <a
-            href={gymConfig.sns.line}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="button-cta-instructors"
-            className="inline-block bg-white text-[#D99A40] font-bold px-8 py-3 rounded-full text-base transition-all duration-200 shadow-lg hover:scale-105"
-          >
-            {t("無料体験を予約する")}
-          </a>
-        </motion.div>
-      </section>
-    </>
-  );
+      <section className="booking section-space"><div className="page-container">
+        <p className="eyebrow">Join Us</p><Heading phrases={["一緒にトレーニングしませんか？"]} />
+        <p className="booking-lead">{t("経験豊富なインストラクターが、あなたの目標達成を全力でサポートします。")}</p>
+        <p className="booking-message">{t("LINEで「体験希望」と送るだけ。スタッフが日時をご案内します。")}</p>
+        <LineButton testId="button-cta-instructors">{t("無料体験を予約する")}</LineButton>
+        <p className="fine-print">{t("体験料は通常2,000円。インスタフォローで無料です。")}</p><p>{t("インスタフォローで体験無料。無理な勧誘はありません。")}</p>
+      </div></section>
+    </div>
+  </>;
 }

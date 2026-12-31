@@ -24,7 +24,6 @@ export function Reassurance() {
 const classes = [
   { id: "class-fitness", type: "fitness", title: "フィットネス", tag: "初心者向け", word: "FITNESS", text: "有酸素運動とキックボクシングの要素を組み合わせた人気クラス。楽しく体を動かしながら、ダイエットや体力向上を目指せます。", image: "/images/home-cut-rope.webp", width: 990, height: 1300 },
   { id: "class-free", type: "free", title: "フリー", tag: "自分のペースで", word: "FREE", text: "クラスの合間に、自分のペースでトレーニング。会員様の同伴のみドロップイン可（1回1,100円）。", image: "/images/home-cut-medball.webp", width: 1108, height: 1500 },
-  { id: "class-circuit", type: "circuit", title: "サーキット・対人", tag: "土曜19:30〜21:00・ドロップイン可", word: "CIRCUIT", text: "土曜の夜はサーキット・対人クラス。ドロップインでも参加できます（1回1,100円）。", image: "/images/home-cut-punch.webp", width: 1129, height: 1500 },
   { id: "class-personal", type: "personal", title: "パーソナル", tag: "予約制", word: "PERSONAL", text: "マンツーマンで目標に合わせたプログラムを提供。ダイエット、筋力アップ、技術向上など、一人ひとりに最適な指導を行います。", image: "/images/class-personal-squat.webp", width: 900, height: 1273 },
   { id: "class-kids", type: "kids", title: "キッズ・親子キッズ", tag: "お子様向け", word: "KIDS", text: "お子様向けの楽しいクラス。月・水・金曜15:00〜17:00、火曜15:00〜18:00に実施。土曜14:00〜15:00は保護者も一緒に参加できる「親子キッズクラス」も開催しています。", image: "/images/class-kids-poster.webp", width: 720, height: 1280 },
 ];

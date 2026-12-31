@@ -8,6 +8,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import MobileContactBar from "@/components/MobileContactBar";
+import { useMagnets } from "@/lib/useMagnets";
+import { useScrollReveal } from "@/lib/useScrollReveal";
 
 const Home = lazy(() => import("@/pages/Home"));
 const About = lazy(() => import("@/pages/About"));
@@ -68,6 +70,8 @@ function Router() {
 }
 
 function App() {
+  useMagnets();
+  useScrollReveal();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuOpener = useRef<HTMLButtonElement | null>(null);
   const closeMenu = () => {

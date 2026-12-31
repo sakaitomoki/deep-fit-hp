@@ -22,6 +22,13 @@ export default function Campaign() {
       <p className="campaign-assurance">{t("継続縛りなし・いつでも退会可")}</p><LineButton testId="button-home-offer-line" />
     </article>
     <p className="fine-print">{t("体験後、当日入会でキャンペーン適用　※キャンペーンは予告なく終了する場合があります")}</p>
+  </div></section>;
+}
+
+// Other offers (掛け持ち・乗り換え), shown after the LINE booking guide.
+export function CampaignOffers() {
+  const t = useT();
+  return <section className="campaign campaign-offers section-space" aria-label={t("そのほかのキャンペーン")}><div className="tk-container">
     <div className="campaign-secondary">
       <article className="dual-gym" data-reveal><span className="small-tag">{t("男性限定・月4回コース")}</span><h3>{t("ジム掛け持ちプラン")}</h3><p>{t("週1回、筋トレとはまた違う運動を。")}</p><strong>{yen(taxIncluded(gymConfig.dualGymOffer.priceTaxNote))}<small>{t("/ 月（税込）")}</small></strong><p>{t("※他ジムの会員証を毎月ご提示いただくことが条件です。")}</p><LineButton /></article>
       <article className="gym-switch" data-reveal><span className="small-tag">{t("他ジムご利用中の方へ")}</span><h3>{t("ジム乗り換えキャンペーン")}</h3><p>{t("会員証・アプリ画面のご提示で")}</p><ul>{["入会金無料", "翌月会費無料", "解約違約金 最大6,600円サポート"].map(item => <li key={item}>{t(item)}</li>)}</ul><p className="fine-print">{t("※ご入会後、3ヶ月継続された方が対象です。")}</p><Link className="text-link" href="/gym-switch">{t("詳しくはこちら")} →</Link><LineButton /></article>

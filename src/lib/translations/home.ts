@@ -196,8 +196,6 @@ export const home: Record<string, string> = {
   "通う前に、クラスの時間をチェック。": "Check class times before heading to the gym.",
   "自分のペースで": "At your own pace",
   "クラスの合間に、自分のペースでトレーニング。会員様の同伴のみドロップイン可（1回1,100円）。": "Train at your own pace between classes. Non-member drop-ins must be accompanied by a member (¥1,100 per visit).",
-  "土曜19:30〜21:00・ドロップイン可": "Saturdays 19:30–21:00 · Drop-ins welcome",
-  "土曜の夜はサーキット・対人クラス。ドロップインでも参加できます（1回1,100円）。": "Saturday evenings feature circuit and partner training. Drop-ins are welcome at ¥1,100 per visit.",
   "目的で選べる": "Find your way",
   "通い方。": "to train.",
   "1週間の": "Your weekly",
@@ -252,5 +250,6 @@ export const home: Record<string, string> = {
   "子どもも通えますか？": "Can children join?",
   "はい。キッズクラスがあります。土曜14:00〜15:00には、保護者も一緒に参加できる親子キッズクラスも開催しています。": "Yes. We offer kids’ classes, plus a parent–child class on Saturdays from 14:00 to 15:00, where parents can take part too.",
   "キャンペーン中は無料（当日入会などの条件は上記参照）": "Waived during the campaign (see the same-day signup and other conditions above)",
-  "まずは気楽に体験から": "Start with an easy trial"
+  "まずは気楽に体験から": "Start with an easy trial",
+  "そのほかのキャンペーン": "Other offers",
 };

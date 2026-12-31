@@ -1,0 +1,31 @@
+.tk-home.tk-page.tk-kids .page-hero { background: var(--pink); color: white; }
+.tk-home.tk-page.tk-kids .page-hero-media img { object-position: 85% center; }
+.tk-home.tk-page.tk-kids .kids-features { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; margin-top: 80px; }
+.tk-home.tk-page.tk-kids .kids-features article { border-top: 3px solid var(--ink); padding-top: 24px; }
+.tk-home.tk-page.tk-kids .kids-features article > div { display: flex; align-items: center; justify-content: space-between; color: var(--pink); font: 400 52px/1.2 var(--display); }
+.tk-home.tk-page.tk-kids .kids-features svg { width: 34px; height: 34px; }
+.tk-home.tk-page.tk-kids .kids-features h3 { font: 400 clamp(24px,2.4vw,36px)/1.5 var(--display); margin-block: 24px 16px; }
+.tk-home.tk-page.tk-kids .kids-schedule { background: var(--yellow); }
+.tk-home.tk-page.tk-kids .kids-subtitle { font: 400 clamp(26px,3vw,42px)/1.5 var(--display); margin-bottom: 24px; }
+.tk-home.tk-page.tk-kids .kids-times > div { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1fr); gap: 24px; border-top: 2px solid currentColor; padding-block: 32px; }
+.tk-home.tk-page.tk-kids .kids-times > div:last-child { border-bottom: 2px solid currentColor; }
+.tk-home.tk-page.tk-kids .kids-times dt { font-weight: 900; font-size: clamp(22px,3vw,36px); }
+.tk-home.tk-page.tk-kids .kids-times strong { font: 400 clamp(28px,4vw,58px)/1.4 var(--display); letter-spacing: -.035em; }
+.tk-home.tk-page.tk-kids .kids-times dd > p { margin-top: 12px; }
+.tk-home.tk-page.tk-kids .kids-oyako { background: var(--blue); color: white; }
+.tk-home.tk-page.tk-kids .kids-oyako-price { padding: clamp(24px,4vw,56px); border: 2px solid white; }
+.tk-home.tk-page.tk-kids .kids-oyako-price h3 { font-size: 26px; font-weight: 900; }
+.tk-home.tk-page.tk-kids .kids-oyako-price > strong { display: block; font: 400 clamp(48px,6vw,80px)/1.5 var(--display); color: var(--yellow); margin-top: 20px; }
+.tk-home.tk-page.tk-kids .kids-oyako-price .tk-line-button { font-size: 18px; margin-top: 30px; }
+.tk-home.tk-page.tk-kids .kids-pricing { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px; align-items: start; }
+@media (max-width: 900px) {
+  .tk-home.tk-page.tk-kids .kids-pricing { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 600px) {
+  .tk-home.tk-page.tk-kids .kids-features { grid-template-columns: minmax(0,1fr); gap: 36px; margin-top: 48px; }
+  .tk-home.tk-page.tk-kids .kids-times > div { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .tk-home.tk-page.tk-kids .kids-times strong { font-size: 30px; }
+  .tk-home.tk-page.tk-kids .kids-oyako-price .tk-line-button { font-size: 16px; padding: 12px 52px 12px 12px; }
+}
+
+.tk-home.tk-page.tk-kids :is(.page-hero, .kids-oyako) .tk-line-button:focus-visible { outline-color: white; }

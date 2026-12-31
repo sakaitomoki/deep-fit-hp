@@ -1,0 +1,125 @@
+/* Shared Tsukaguchi design tokens, scoped to this page. */
+.tk-about {
+  --yellow: #F5BC00; --blue: #0067C5; --pink: #D1126E; --ink: #22242A; --white: #FFF;
+  --display: 'Dela Gothic One', sans-serif; --body: 'Zen Kaku Gothic New', sans-serif;
+  --gutter: clamp(20px, 5.5vw, 106px);
+  background: var(--white); color: var(--ink); font: 500 clamp(17px, 1.05vw, 21px)/1.9 var(--body); font-synthesis: none;
+  overflow-wrap: anywhere;
+}
+.tk-about .page-container { width: calc(100% - var(--gutter) * 2); max-width: 1600px; margin-inline: auto; }
+.tk-about .section-space { padding-block: clamp(88px, 10vw, 160px); }
+.tk-about h1, .tk-about h2, .tk-about h3 { font-family: var(--display); font-weight: 400; letter-spacing: -.045em; }
+.tk-about .page-container > h2, .tk-about .story-layout h2 { font-size: clamp(40px, 6.5vw, 104px); line-height: 1.2; margin-bottom: clamp(32px, 4vw, 64px); }
+.tk-about .eyebrow { font-size: 14px; font-weight: 900; letter-spacing: .14em; margin-bottom: 24px; }
+.tk-about .phrase { display: inline-block; max-width: 100%; vertical-align: bottom; overflow: clip; padding-bottom: .14em; margin-bottom: -.14em; }
+.tk-about .phrase > span { display: block; }
+.tk-about .tk-visible .phrase > span { animation: tk-about-heading-rise .9s cubic-bezier(.16,1,.3,1) backwards; }
+@keyframes tk-about-heading-rise { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes tk-about-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.tk-about .section-lead { max-width: 50em; margin-bottom: 40px; }
+.tk-about .fine-print { font-size: 14px; margin-top: 18px; }
+.tk-about .tk-line-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 72px; max-width: 100%; padding: 12px 78px 12px 26px; border-radius: 999px; background: linear-gradient(180deg,#12D466 0%,#06C755 45%,#04AE49 100%); color: #FFF; font: 900 clamp(18px,1.7vw,25px)/1.3 var(--body); text-align: center; text-decoration: none; box-shadow: inset 0 1px 0 #ffffff73,inset 0 -2px 0 #00461e2e,0 2px 4px #003c1938,0 14px 26px -10px #005f2899; transition: filter .2s, transform .3s; }
+.tk-about .tk-line-button > svg { flex: none; width: 1.4em; height: 1.4em; }
+.tk-about .tk-line-button > span:not(.send-circle) { min-width: 0; }
+.tk-about .send-circle { position: absolute; top: 50%; right: 10px; width: 48px; height: 48px; transform: translateY(-50%); display: grid; place-items: center; border-radius: 50%; background: #FFF; color: #05B34C; font-size: 25px; }
+.tk-about .tk-line-button:hover { filter: brightness(1.05); transform: translateY(-2px); }
+.tk-about a:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; }
+.tk-about .tk-line-button:focus-visible { outline-color: var(--ink); }
+.tk-about .page-button { display: inline-flex; align-items: center; justify-content: center; gap: 24px; min-height: 72px; max-width: 100%; padding: 14px 28px; background: var(--ink); color: #FFF; border: 2px solid var(--ink); font-weight: 900; line-height: 1.5; text-align: center; transition: color .2s, background-color .2s; }
+.tk-about .page-button:hover { color: var(--ink); background: #FFF; }
+.tk-about .booking { background: var(--ink); color: #FFF; }
+.tk-about .booking-lead { font-size: clamp(21px,2.4vw,32px); font-weight: 700; max-width: 36em; margin-bottom: 32px; }
+.tk-about .booking .tk-line-button:focus-visible { outline-color: #FFF; }
+.tk-about .booking .fine-print + p { margin-top: 8px; font-size: 14px; }
+@media (max-width: 767px) {
+  .tk-about { --gutter: 16px; font-size: 15px; line-height: 1.8; }
+  .tk-about .section-space { padding-block: 56px; }
+  .tk-about .page-container > h2, .tk-about .story-layout h2 { font-size: clamp(28px,8.2vw,40px); line-height: 1.3; margin-bottom: 28px; }
+  .tk-about .eyebrow { font-size: 12px; margin-bottom: 18px; }
+  .tk-about .section-lead { margin-bottom: 28px; }
+  .tk-about .tk-line-button { min-height: 64px; padding: 12px 58px 12px 16px; font-size: 17px; gap: 8px; }
+  .tk-about .send-circle { width: 36px; height: 36px; font-size: 20px; }
+  .tk-about .page-button { min-height: 64px; padding: 12px 22px; }
+  .tk-about .booking-lead { font-size: 21px; margin-bottom: 24px; }
+  .tk-about .booking .tk-line-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tk-about .tk-visible, .tk-about .tk-visible .phrase > span { animation: none; }
+  .tk-about .tk-line-button, .tk-about .tk-line-button:hover, .tk-about .page-button { transition: none; transform: none; }
+}
+
+.tk-about .about-hero { background: var(--yellow); border-top: 96px solid var(--ink); }
+.tk-about .hero-layout { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items: center; gap: 4%; padding-block: 64px; }
+.tk-about .hero-copy h1 { font-size: clamp(23px,2.6vw,46px); line-height: 1.55; }
+.tk-about .hero-copy h1 > span { display: block; }
+.tk-about .hero-copy .hero-cross { font-size: 1.25em; line-height: 1.7; }
+.tk-about .hero-lead { margin-top: 24px; max-width: 30em; font-weight: 700; }
+.tk-about .hero-image { width: 100%; height: auto; }
+.tk-about .three-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(20px,3vw,48px); }
+.tk-about .illustrated-card { min-width: 0; }
+.tk-about .illustrated-card > img { width: 100%; height: auto; }
+.tk-about .illustrated-card > h2, .tk-about .illustrated-card > h3 { font-size: clamp(22px,2.15vw,34px); line-height: 1.55; margin-block: 24px 16px; }
+.tk-about .item-number { font: 400 clamp(60px,7vw,100px)/1.1 var(--display); color: var(--blue); border-top: 2px solid var(--ink); padding-block: 16px; }
+.tk-about .worries { color: #FFF; background: var(--blue); }
+.tk-about .worry h3 { position: relative; color: var(--blue); background: #FFF; padding: 18px; font-size: clamp(20px,1.9vw,30px); line-height: 1.6; margin-bottom: 24px; }
+.tk-about .worry h3::after { content: ''; position: absolute; left: 24px; bottom: -12px; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 14px solid #FFF; }
+.tk-about .worry img { width: 100%; height: auto; margin-bottom: 24px; }
+.tk-about .closing-note { margin-top: 56px; padding-top: 28px; border-top: 1px solid #ffffff80; font-size: clamp(20px,2.6vw,36px); font-weight: 900; }
+.tk-about .concept .page-container > h2 { font-size: clamp(22px,4.6vw,72px); }
+.tk-about .concept-grid { display: grid; grid-template-columns: minmax(0,1fr) 56px minmax(0,1fr); align-items: start; gap: 24px; }
+.tk-about .concept-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.tk-about .concept-grid h3 { font-size: clamp(22px,2.15vw,34px); line-height: 1.5; margin-block: 24px 16px; }
+.tk-about .concept-cross { align-self: center; color: var(--pink); font: 400 64px/1 var(--display); }
+.tk-about .concept-summary { margin-top: 40px; border-top: 2px solid var(--ink); padding-top: 28px; font-weight: 900; font-size: clamp(20px,2.1vw,30px); }
+.tk-about .plan, .tk-about .access { background: var(--yellow); }
+.tk-about .plan-checks { list-style: none; padding: 0; margin: 0; }
+.tk-about .plan-checks li { display: flex; align-items: flex-start; gap: 16px; padding-block: 22px; border-top: 2px solid var(--ink); font-weight: 700; }
+.tk-about .plan-checks svg { width: 26px; height: 26px; flex: none; margin-top: .2em; }
+.tk-about .plan-actions { display: flex; align-items: stretch; flex-wrap: wrap; gap: 20px; margin-top: 32px; }
+.tk-about .flow-list { list-style: none; padding: 0; margin: 0; }
+.tk-about .step-number { display: flex; gap: 20px; align-items: baseline; padding-bottom: 20px; border-bottom: 2px solid var(--ink); font-weight: 900; }
+.tk-about .step-number b { font: 400 56px/1.1 var(--display); color: var(--pink); }
+.tk-about .flow-action { margin-top: 40px; }
+.tk-about .story { color: #FFF; background: var(--ink); }
+.tk-about .story-layout { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr); gap: 7%; }
+.tk-about .story-copy > p + p { margin-top: 24px; }
+.tk-about .story-copy .story-quote { color: var(--yellow); font-size: clamp(22px,2.6vw,38px); font-weight: 900; }
+.tk-about .story-copy .story-quote + .story-quote { margin-top: 8px; font-size: inherit; color: #FFF; }
+.tk-about .equipment-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 32px; list-style: none; margin: 0; padding: 0; }
+.tk-about .equipment-list li { display: flex; align-items: center; gap: 12px; padding-block: 18px; border-top: 1px solid var(--ink); }
+.tk-about .equipment-list svg { flex: none; width: 22px; height: 22px; color: var(--blue); }
+.tk-about .access-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 5%; }
+.tk-about .access dl > div { display: grid; grid-template-columns: 5em minmax(0,1fr); gap: 20px; border-top: 1px solid var(--ink); padding-block: 24px; }
+.tk-about .access dt { font-weight: 900; }
+.tk-about .access iframe { min-height: 360px; width: 100%; }
+.tk-about .booking .page-container > h2 { font-size: clamp(32px,5vw,72px); }
+@media (max-width: 1023px) {
+  .tk-about .hero-layout { grid-template-columns: minmax(0,1fr); gap: 40px; }
+  .tk-about .hero-copy h1 { font-size: clamp(26px,4.2vw,42px); }
+  .tk-about .hero-image { width: min(100%,620px); justify-self: center; }
+  .tk-about .three-grid { gap: 20px; }
+  .tk-about .access-layout { grid-template-columns: minmax(0,1fr); gap: 32px; }
+}
+@media (max-width: 767px) {
+  .tk-about .hero-layout { padding-block: 36px; gap: 28px; }
+  .tk-about .hero-copy h1 { font-size: clamp(18.5px,5.8vw,27px); line-height: 1.6; }
+  .tk-about .hero-lead { margin-top: 20px; }
+  .tk-about .three-grid, .tk-about .story-layout, .tk-about .equipment-list { grid-template-columns: minmax(0,1fr); gap: 36px; }
+  .tk-about .illustrated-card > img, .tk-about .worry img { max-width: 420px; margin-inline: auto; }
+  .tk-about .illustrated-card > h2, .tk-about .illustrated-card > h3 { font-size: 24px; margin-block: 20px 12px; }
+  .tk-about .item-number { font-size: 64px; }
+  .tk-about .worry h3 { font-size: 22px; }
+  .tk-about .closing-note { margin-top: 36px; font-size: 23px; }
+  .tk-about .concept .page-container > h2 { font-size: clamp(19px,6.2vw,34px); }
+  .tk-about .concept-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .tk-about .concept-cross { justify-self: center; font-size: 48px; }
+  .tk-about .concept-grid h3 { font-size: 22px; }
+  .tk-about .concept-summary { font-size: 20px; }
+  .tk-about .plan-actions { flex-direction: column; gap: 16px; }
+  .tk-about .plan-checks li { padding-block: 18px; gap: 12px; }
+  .tk-about .equipment-list { gap: 0; }
+  .tk-about .equipment-list li { padding-block: 15px; }
+  .tk-about .access dl > div { grid-template-columns: 4em minmax(0,1fr); gap: 12px; padding-block: 20px; }
+  .tk-about .access iframe { min-height: 280px; }
+  .tk-about .booking .page-container > h2 { font-size: 28px; }
+}

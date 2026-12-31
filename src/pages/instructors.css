@@ -1,0 +1,105 @@
+/* Shared Tsukaguchi design tokens, scoped to this page. */
+.tk-instructors {
+  --yellow: #F5BC00; --blue: #0067C5; --pink: #D1126E; --ink: #22242A; --white: #FFF;
+  --display: 'Dela Gothic One', sans-serif; --body: 'Zen Kaku Gothic New', sans-serif;
+  --gutter: clamp(20px, 5.5vw, 106px);
+  background: var(--white); color: var(--ink); font: 500 clamp(17px, 1.05vw, 21px)/1.9 var(--body); font-synthesis: none;
+  overflow-wrap: anywhere;
+}
+.tk-instructors .page-container { width: calc(100% - var(--gutter) * 2); max-width: 1600px; margin-inline: auto; }
+.tk-instructors .section-space { padding-block: clamp(88px, 10vw, 160px); }
+.tk-instructors h1, .tk-instructors h2, .tk-instructors h3 { font-family: var(--display); font-weight: 400; letter-spacing: -.045em; }
+.tk-instructors .page-container > h2, .tk-instructors .story-layout h2 { font-size: clamp(40px, 6.5vw, 104px); line-height: 1.2; margin-bottom: clamp(32px, 4vw, 64px); }
+.tk-instructors .eyebrow { font-size: 14px; font-weight: 900; letter-spacing: .14em; margin-bottom: 24px; }
+.tk-instructors .phrase { display: inline-block; max-width: 100%; vertical-align: bottom; overflow: clip; padding-bottom: .14em; margin-bottom: -.14em; }
+.tk-instructors .phrase > span { display: block; }
+.tk-instructors .tk-visible .phrase > span { animation: tk-instructors-heading-rise .9s cubic-bezier(.16,1,.3,1) backwards; }
+@keyframes tk-instructors-heading-rise { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes tk-instructors-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.tk-instructors .section-lead { max-width: 50em; margin-bottom: 40px; }
+.tk-instructors .fine-print { font-size: 14px; margin-top: 18px; }
+.tk-instructors .tk-line-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 72px; max-width: 100%; padding: 12px 78px 12px 26px; border-radius: 999px; background: linear-gradient(180deg,#12D466 0%,#06C755 45%,#04AE49 100%); color: #FFF; font: 900 clamp(18px,1.7vw,25px)/1.3 var(--body); text-align: center; text-decoration: none; box-shadow: inset 0 1px 0 #ffffff73,inset 0 -2px 0 #00461e2e,0 2px 4px #003c1938,0 14px 26px -10px #005f2899; transition: filter .2s, transform .3s; }
+.tk-instructors .tk-line-button > svg { flex: none; width: 1.4em; height: 1.4em; }
+.tk-instructors .tk-line-button > span:not(.send-circle) { min-width: 0; }
+.tk-instructors .send-circle { position: absolute; top: 50%; right: 10px; width: 48px; height: 48px; transform: translateY(-50%); display: grid; place-items: center; border-radius: 50%; background: #FFF; color: #05B34C; font-size: 25px; }
+.tk-instructors .tk-line-button:hover { filter: brightness(1.05); transform: translateY(-2px); }
+.tk-instructors a:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; }
+.tk-instructors .tk-line-button:focus-visible { outline-color: var(--ink); }
+.tk-instructors .page-button { display: inline-flex; align-items: center; justify-content: center; gap: 24px; min-height: 72px; max-width: 100%; padding: 14px 28px; background: var(--ink); color: #FFF; border: 2px solid var(--ink); font-weight: 900; line-height: 1.5; text-align: center; transition: color .2s, background-color .2s; }
+.tk-instructors .page-button:hover { color: var(--ink); background: #FFF; }
+.tk-instructors .booking { background: var(--ink); color: #FFF; }
+.tk-instructors .booking-lead { font-size: clamp(21px,2.4vw,32px); font-weight: 700; max-width: 36em; margin-bottom: 32px; }
+.tk-instructors .booking .tk-line-button:focus-visible { outline-color: #FFF; }
+.tk-instructors .booking .fine-print + p { margin-top: 8px; font-size: 14px; }
+@media (max-width: 767px) {
+  .tk-instructors { --gutter: 16px; font-size: 15px; line-height: 1.8; }
+  .tk-instructors .section-space { padding-block: 56px; }
+  .tk-instructors .page-container > h2, .tk-instructors .story-layout h2 { font-size: clamp(28px,8.2vw,40px); line-height: 1.3; margin-bottom: 28px; }
+  .tk-instructors .eyebrow { font-size: 12px; margin-bottom: 18px; }
+  .tk-instructors .section-lead { margin-bottom: 28px; }
+  .tk-instructors .tk-line-button { min-height: 64px; padding: 12px 58px 12px 16px; font-size: 17px; gap: 8px; }
+  .tk-instructors .send-circle { width: 36px; height: 36px; font-size: 20px; }
+  .tk-instructors .page-button { min-height: 64px; padding: 12px 22px; }
+  .tk-instructors .booking-lead { font-size: 21px; margin-bottom: 24px; }
+  .tk-instructors .booking .tk-line-button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tk-instructors .tk-visible, .tk-instructors .tk-visible .phrase > span { animation: none; }
+  .tk-instructors .tk-line-button, .tk-instructors .tk-line-button:hover, .tk-instructors .page-button { transition: none; transform: none; }
+}
+
+.tk-instructors .instructors-hero { position: relative; isolation: isolate; overflow: clip; background: var(--ink); color: #FFF; padding-block: 180px 90px; }
+.tk-instructors .hero-photo { position: absolute; z-index: -2; right: 0; top: 96px; width: 66%; height: calc(100% - 96px); object-fit: cover; object-position: center; opacity: .35; }
+.tk-instructors .instructors-hero::after { content: ''; position: absolute; z-index: -1; inset: 96px 0 0; background: linear-gradient(90deg,var(--ink) 10%,#22242a80 100%); }
+.tk-instructors .hero-decoration { position: absolute; z-index: -1; right: 0; top: 96px; width: 40%; height: calc(100% - 96px); object-fit: contain; opacity: .12; }
+.tk-instructors .instructors-hero h1 { font-size: clamp(32px,6vw,96px); line-height: 1.4; }
+.tk-instructors .instructors-hero .eyebrow { color: var(--yellow); }
+.tk-instructors .hero-lead { max-width: 36em; margin-top: 28px; font-weight: 700; }
+.tk-instructors .trainer { --field: var(--yellow); position: relative; isolation: isolate; overflow: clip; padding-block: clamp(72px,8vw,128px); }
+.tk-instructors .trainer-1 { --field: var(--pink); }
+.tk-instructors .trainer-2 { --field: var(--blue); }
+.tk-instructors .trainer-field { position: absolute; z-index: -2; right: 0; bottom: 0; width: 65%; height: 84%; background: var(--field); }
+.tk-instructors .trainer-name { position: absolute; z-index: -1; right: -2%; top: 0; max-width: 180%; white-space: nowrap; color: var(--ink); font: 400 clamp(90px,14vw,230px)/1.3 var(--display); letter-spacing: -.08em; }
+.tk-instructors .trainer-1 .trainer-field { left: 0; right: auto; }
+.tk-instructors .trainer-1 .trainer-name { right: auto; left: -1%; }
+.tk-instructors .trainer-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: end; gap: 6%; padding-top: 100px; }
+.tk-instructors .trainer-portrait { min-width: 0; max-width: 520px; order: 2; position: relative; margin: 0; }
+.tk-instructors .trainer-portrait img { display: block; width: 100%; aspect-ratio: 2/3; object-fit: cover; object-position: top; }
+.tk-instructors .trainer-portrait figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 14px 16px; color: #FFF; background: var(--ink); font-size: 13px; font-weight: 900; }
+.tk-instructors .trainer-copy { order: 1; background: #FFF; padding: 32px; min-width: 0; }
+.tk-instructors .trainer-1 .trainer-portrait { order: 1; }
+.tk-instructors .trainer-1 .trainer-copy { order: 2; }
+.tk-instructors .trainer-index { font-size: 13px; font-weight: 900; letter-spacing: .12em; margin-bottom: 20px; }
+.tk-instructors .specialties { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 20px; }
+.tk-instructors .specialties li { padding: 3px 10px; background: var(--ink); color: #FFF; font-size: 13px; font-weight: 900; }
+.tk-instructors .trainer-copy h2 { font-size: clamp(34px,4vw,62px); line-height: 1.4; }
+.tk-instructors .trainer-role { margin-block: 12px 24px; font-weight: 900; }
+.tk-instructors .trainer-record { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.tk-instructors .trainer-record svg, .tk-instructors .achievements svg { flex: none; width: 22px; height: 22px; }
+.tk-instructors .trainer-bio { margin-top: 24px; }
+.tk-instructors .achievements { margin-top: 28px; padding-top: 24px; border-top: 2px solid var(--ink); }
+.tk-instructors .achievements h3 { display: flex; gap: 10px; align-items: center; font: 900 20px/1.5 var(--body); }
+.tk-instructors .achievements ul { margin-top: 16px; padding-left: 1.25em; list-style: disc; }
+.tk-instructors .achievements li + li { margin-top: 6px; }
+.tk-instructors .booking .page-container > h2 { font-size: clamp(32px,5vw,72px); }
+.tk-instructors .booking-message { margin-bottom: 24px; }
+@media (max-width: 1023px) {
+  .tk-instructors .trainer-layout { gap: 28px; }
+  .tk-instructors .trainer-copy { padding: 24px; }
+}
+@media (max-width: 767px) {
+  .tk-instructors .instructors-hero { padding-block: 145px 56px; }
+  .tk-instructors .instructors-hero h1 { font-size: clamp(24px,6vw,42px); }
+  .tk-instructors .hero-photo { width: 100%; }
+  .tk-instructors .hero-decoration { width: 65%; }
+  .tk-instructors .trainer { padding-block: 40px 0; }
+  .tk-instructors .trainer-field { width: 100%; height: calc(100% - 96px); }
+  .tk-instructors .trainer-name { font-size: 18vw; top: 12px; }
+  .tk-instructors .trainer-layout { display: flex; flex-direction: column; gap: 0; align-items: stretch; padding-top: 60px; }
+  .tk-instructors .trainer .trainer-portrait { width: min(85%,360px); align-self: flex-end; order: 1; }
+  .tk-instructors .trainer .trainer-copy { order: 2; padding: 28px 20px 36px; }
+  .tk-instructors .trainer-copy h2 { font-size: 36px; }
+  .tk-instructors .trainer-role { margin-bottom: 20px; }
+  .tk-instructors .trainer-portrait figcaption { font-size: 12px; padding: 10px 12px; }
+  .tk-instructors .booking .page-container > h2 { font-size: 28px; }
+}

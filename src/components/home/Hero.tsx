@@ -6,6 +6,31 @@ import { useT } from "@/lib/i18n";
 import { heroPlaylist } from "./data";
 import { LineButton } from "./ui";
 
+// Types the headline one character at a time; hidden characters keep their space so the layout never jumps.
+function TypedTitle({ lines, reduced }: { lines: string[]; reduced: boolean }) {
+  const chars = lines.map(line => Array.from(line));
+  const total = chars.reduce((sum, line) => sum + line.length, 0);
+  const [typed, setTyped] = useState(0);
+  const key = lines.join("\n");
+  useEffect(() => {
+    if (reduced) { setTyped(total); return; }
+    setTyped(0);
+    let count = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const step = () => { count += 1; setTyped(count); if (count < total) timer = setTimeout(step, 140); };
+    timer = setTimeout(step, 500);
+    return () => clearTimeout(timer);
+  }, [key, reduced, total]);
+  let index = 0;
+  const done = typed >= total;
+  return <span aria-hidden="true" className={`hero-title-visual${done ? " is-typed" : ""}`}>{chars.map((line, row) => <span key={row}>{line.map((char, col) => {
+    const position = index++;
+    const shown = position < typed;
+    const caret = position === typed - 1 || (typed === 0 && position === 0);
+    return <span key={col} className={`hero-char${shown ? "" : " is-pending"}`}>{char}{caret && <span className={`hero-caret${typed === 0 ? " is-start" : ""}`} />}</span>;
+  })}</span>)}</span>;
+}
+
 export default function Hero() {
   const t = useT();
   const reduced = useReducedMotion();
@@ -54,7 +79,7 @@ export default function Hero() {
     </div>
     <div className="hero-copy">
       <p className="hero-location">{t("DEEP.FIT｜JR尼崎駅 徒歩10分")}</p>
-      <h1 id="hero-title" data-testid="text-hero-headline"><span className="sr-only">{t("DEEP.FIT（ディープフィット）｜JR尼崎駅徒歩10分のキックボクシング・サーキットトレーニングジム")}</span><span aria-hidden="true" className="hero-title-visual"><span>{t("楽しいから続く。")}</span><span>{t("続くから変わる。")}</span></span></h1>
+      <h1 id="hero-title" data-testid="text-hero-headline"><span className="sr-only">{t("DEEP.FIT（ディープフィット）｜JR尼崎駅徒歩10分のキックボクシング・サーキットトレーニングジム")}</span><TypedTitle lines={[t("楽しいから続く。"), t("続くから変わる。")]} reduced={reduced !== false} /></h1>
       <p className="hero-promise"><span>{t("はじめてでも安心")}</span><span>{t("女性が多く通うジム")}</span><span>{t("まずは気楽に体験から")}</span></p>
       <div className="hero-description" data-testid="text-hero-subheadline"><p>{t("マシンジムが続かなかったあなたへ。")}</p><p>{t("私でも続けられた、そう思える場所です。")}</p><p>{t("運動が久しぶりの方も多く通っています。")}</p></div>
       <div className="hero-actions"><LineButton testId="button-line-cta" /><a href={gymConfig.sns.instagram} target="_blank" rel="noopener noreferrer" className="instagram-button" aria-label={t("Instagramを見る")}><SiInstagram aria-hidden="true" /></a></div>
