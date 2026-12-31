@@ -34,7 +34,8 @@ export const common: Record<string, string> = {
   // Footer hours
   "平日": "Weekdays",
   "　パーソナル": "  Personal",
-  "　キッズ（月火水金）": "  Kids (Mon/Wed/Fri, Tue)",
+  "　キッズ（月水金）": "  Kids (Mon/Wed/Fri)",
+  "　キッズ（火）": "  Kids (Tue)",
   "土・日": "Sat & Sun",
   "　親子クラス": "  Parent & Child Class",
   "　土パーソナル": "  Sat Personal",
