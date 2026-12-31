@@ -5,6 +5,7 @@ import { SiLine, SiInstagram } from "react-icons/si";
 import { Link } from "wouter";
 import SEO from "@/components/SEO";
 import MenDualGymCard from "@/components/MenDualGymCard";
+import LineBookingSection from "@/components/LineBookingSection";
 import { seoConfig, gymConfig } from "@/lib/gymConfig";
 import { useT } from "@/lib/i18n";
 
@@ -541,6 +542,9 @@ export default function Schedule() {
           <p className="text-center text-[#4D5058]/40 text-xs mt-4">{t("体験後、当日入会でキャンペーン適用　※キャンペーンは予告なく終了する場合があります")}</p>
         </div>
       </section>
+
+      {/* LINE予約の方法 */}
+      <LineBookingSection />
 
       {/* Pricing */}
       <section id="price-plans" className="py-20 lg:py-28 bg-white" style={{ scrollMarginTop: 72 }}>

@@ -38,5 +38,14 @@ export const lineDemo: Record<string, string> = {
   "料金を見る": "See prices",
   "ホームページへ": "To our website",
   "口コミを見る": "See reviews",
-  "Googleへ": "To Google"
+  "Googleへ": "To Google",
+  // LINE booking steps section (Home & Schedule)
+  "LINE予約の方法": "How to book on LINE",
+  "体験予約は、": "Book your trial",
+  "LINEで完結。": "entirely on LINE.",
+  "ボタンを押して追加": "Tap the button to add us",
+  "「体験希望」を押す": "Tap \"Book a trial\"",
+  "メニューの「ここをタップ」を押すだけ": "Just tap \"Tap here\" in the menu",
+  "日時を2つ送る": "Send two dates and times",
+  "電話もフォームもいりません。見学だけでもOKです。": "No phone call or form needed. Just visiting is fine too."
 };

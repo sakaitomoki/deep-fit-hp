@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
-import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, CheckCircle2, Smartphone, Star, User } from "lucide-react";
 import { SiInstagram, SiLine } from "react-icons/si";
 import SEO from "@/components/SEO";
-import LineDemo from "@/components/LineDemo";
+import LineBookingSection from "@/components/LineBookingSection";
 import MenDualGymCard from "@/components/MenDualGymCard";
 import { gymConfig, seoConfig } from "@/lib/gymConfig";
 import { useT } from "@/lib/i18n";
@@ -544,7 +544,7 @@ function OpeningOfferSection() {
 
 export default function Home() {
   const t = useT();
-  const reduceMotion = useReducedMotion();
+
   const heroRef = useRef<HTMLDivElement>(null);
   const videoRefA = useRef<HTMLVideoElement>(null);
   const videoRefB = useRef<HTMLVideoElement>(null);
@@ -730,62 +730,8 @@ export default function Home() {
 
       <OpeningOfferSection />
 
-      {/* LINE Consult Section — キャンペーン直後の動線 */}
-      <section className="py-20 lg:py-28 overflow-hidden" style={{ background: "linear-gradient(135deg, #06C755 0%, #04A344 100%)" }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInLeft}
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-md">
-                  <SiLine className="w-6 h-6 text-[#06C755]" />
-                </div>
-                <p className="text-white/70 text-xs tracking-[0.3em] uppercase">Official LINE</p>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 leading-tight">
-                {t("自分に合うか不安な方は、")}<br />{t("まずはLINEでご相談ください")}
-              </h2>
-              <p className="text-white/80 mb-6 leading-relaxed text-sm sm:text-base">
-                {t("見学だけ、体験だけ、空き枠確認だけでも大丈夫です。")}<br />
-                {t("運動が久しぶりの方もお気軽にご相談ください。")}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-6">
-                {["無理な勧誘なし", "見学だけでもOK", "初心者歓迎", "一人参加OK"].map((chip, i) => (
-                  <span key={i} className="bg-white/15 border border-white/20 text-white/90 text-xs px-3 py-1.5 rounded-full">{t(chip)}</span>
-                ))}
-              </div>
-
-              <div className="flex">
-                <a
-                  href={gymConfig.sns.line}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-testid="button-line-add"
-                  className="inline-flex items-center justify-center gap-2 bg-white text-[#06C755] font-bold px-7 py-3 rounded-full text-sm transition-all duration-200 hover:scale-105 shadow-lg"
-                >
-                  <SiLine className="w-5 h-5" />
-                  {t("LINEで無料体験を予約する")}
-                </a>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={reduceMotion ? false : "hidden"}
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={reduceMotion ? undefined : fadeInRight}
-              className="flex min-w-0 justify-center"
-            >
-              <LineDemo />
-            </motion.div>
-          </div>
-        </div>
-      </section>
+      {/* LINE予約の方法 — キャンペーン直後の動線 */}
+      <LineBookingSection />
 
       <InstagramAtmosphereSection />
       <AppFeatureSection />
