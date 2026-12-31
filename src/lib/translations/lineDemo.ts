@@ -40,12 +40,12 @@ export const lineDemo: Record<string, string> = {
   "口コミを見る": "See reviews",
   "Googleへ": "To Google",
   // LINE booking steps section (Home & Schedule)
-  "LINE予約の方法": "How to book on LINE",
   "体験予約は、": "Book your trial",
   "LINEで完結。": "entirely on LINE.",
   "ボタンを押して追加": "Tap the button to add us",
   "「体験希望」を押す": "Tap \"Book a trial\"",
   "メニューの「ここをタップ」を押すだけ": "Just tap \"Tap here\" in the menu",
   "日時を2つ送る": "Send two dates and times",
-  "電話もフォームもいりません。見学だけでもOKです。": "No phone call or form needed. Just visiting is fine too."
+  "LINEで無料体験": "Free trial on LINE",
+  "インスタフォローで体験無料。電話もフォームもいりません。": "Free trial when you follow us on Instagram. No phone call or form needed."
 };

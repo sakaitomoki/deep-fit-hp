@@ -1,0 +1,162 @@
+/* Final Tsukaguchi how-to styles, isolated from the site's Tailwind styles. */
+.how-sim {
+  --ink: #22242A;
+  --display: 'Dela Gothic One', sans-serif;
+  --body: 'Zen Kaku Gothic New', sans-serif;
+  --gutter: clamp(20px, 5.5vw, 106px);
+  padding-block: 36px 48px;
+  background: #FFF;
+  color: var(--ink);
+  font: 500 clamp(17px, 1.05vw, 21px)/1.9 var(--body);
+  font-synthesis: none;
+  isolation: isolate;
+}
+.how-sim, .how-sim *, .how-sim *::before, .how-sim *::after { box-sizing: border-box; }
+.how-sim .how-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 18px;
+  width: calc(100% - var(--gutter) * 2);
+  margin-inline: auto;
+}
+.how-sim h2 {
+  justify-self: stretch;
+  margin: 0;
+  font: 400 clamp(30px, 8.6vw, 40px)/1.25 var(--display);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.how-sim .how-phrase { display: inline-block; max-width: 100%; overflow: clip; padding-bottom: .1em; margin-bottom: -.1em; }
+.how-sim .how-rise { display: block; transform: translateY(110%); }
+.how-sim h2.is-visible .how-rise { transform: none; transition: transform .9s cubic-bezier(.16, 1, .3, 1); }
+.how-sim h2.is-visible .how-phrase:last-child .how-rise { transition-delay: .12s; }
+.how-sim .how-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  justify-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: how;
+}
+.how-sim .how-steps li {
+  counter-increment: how;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0 4px;
+  color: var(--ink);
+  text-align: center;
+}
+.how-sim .how-steps li::before {
+  content: counter(how);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #E9ECEF;
+  color: #6B6F78;
+  font: 900 18px/1 var(--body);
+  transition: background-color .3s, color .3s, scale .3s;
+}
+.how-sim .how-steps li.is-current::before {
+  background: #06C755;
+  color: #FFF;
+  scale: 1.12;
+  box-shadow: 0 6px 14px -4px rgba(0,120,50,.6);
+}
+/* The reference leaves completed steps gray; only the current step is green. */
+.how-sim .how-steps li + li::after { content: ''; position: absolute; top: 19px; right: 50%; width: 100%; height: 3px; background: #E9ECEF; }
+.how-sim .how-steps b { color: #6B6F78; font: 900 14px/1.35 var(--body); letter-spacing: -.03em; transition: color .3s; }
+.how-sim .how-steps li.is-current b { color: var(--ink); }
+.how-sim .how-steps li > span { display: none; }
+.how-sim .how-action { justify-self: stretch; min-width: 0; }
+.how-sim .how-action p { margin: 10px 0 0; font-size: 14px; font-weight: 700; line-height: 1.6; opacity: .78; text-align: center; text-wrap: pretty; overflow-wrap: anywhere; }
+.how-sim .how-button {
+  --line-icon-ink: #05B34C;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 72px 10px 26px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #12D466 0%, #06C755 45%, #04AE49 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,70,30,.18), 0 2px 4px rgba(0,60,25,.22), 0 14px 26px -10px rgba(0,95,40,.6);
+  color: #FFF;
+  font-size: clamp(22px, 1.9vw, 30px);
+  font-weight: 900;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .6s cubic-bezier(.2, 1.65, .35, 1), filter .2s;
+}
+.how-sim .how-button-label { display: inline-flex; align-items: center; justify-content: center; gap: .45em; letter-spacing: -.01em; line-height: 1.2; pointer-events: none; transition: scale .2s; }
+.how-sim .how-button-label > span { line-height: 1.2; }
+.how-sim .how-button-icon { display: block; flex: none; width: 1.55em; height: 1.55em; color: #FFF; transform: translateY(.04em); }
+.how-sim .how-button::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  right: 10px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #FFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2305B34C' d='M3.5 3 22.5 12 3.5 21 6 13.5 15.5 12 6 10.5Z'/%3E%3C/svg%3E") 50% 50% / 22px 22px no-repeat;
+  box-shadow: 0 1px 3px rgba(0,60,25,.3);
+  transition: transform .35s cubic-bezier(.2, 1.4, .4, 1);
+}
+.how-sim .how-button::before { content: ''; position: absolute; inset: 0 auto 0 -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent); transform: skewX(-18deg); animation: how-sim-button-shine 5s ease-in-out infinite; pointer-events: none; }
+.how-sim .how-button:active .how-button-label { scale: .97; }
+.how-sim .how-button:focus-visible { outline: 3px solid #FFF; outline-offset: -6px; }
+.how-sim .line-sim { word-break: normal; }
+.how-sim:lang(ja) .how-button, .how-sim:lang(ja) .how-button-label { white-space: nowrap; }
+.how-sim .line-sim, .how-sim .line-sim .line-now, .how-sim .line-sim .line-caption, .how-sim .line-sim .line-toggle { font-family: var(--body); }
+.how-sim .line-sim .line-caption > span { opacity: .65; }
+.how-sim .line-sim .line-toggle { opacity: .8; }
+@keyframes how-sim-button-shine { 0%, 72% { left: -40%; } 92%, 100% { left: 120%; } }
+@media (hover: hover) {
+  .how-sim .how-button:hover { transform: translateY(-3px); filter: brightness(1.05); }
+  .how-sim .how-button:hover::after { transform: scale(1.04); }
+}
+@media (min-width: 768px) {
+  .how-sim { padding-block: 96px; }
+  .how-sim .how-layout { grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto auto 1fr; column-gap: clamp(32px, 6vw, 100px); row-gap: 36px; }
+  .how-sim h2 { font-size: clamp(40px, 5.4vw, 88px); align-self: end; }
+  .how-sim .how-steps { grid-template-columns: minmax(0, 1fr); gap: 26px; max-width: 620px; }
+  .how-sim .how-steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; column-gap: 20px; row-gap: 2px; padding: 0; text-align: left; }
+  .how-sim .how-steps li::before { grid-row: 1 / 3; width: 56px; height: 56px; font-size: 24px; }
+  .how-sim .how-steps li + li::after { top: auto; bottom: 50%; left: 26px; right: auto; width: 3px; height: calc(100% + 26px); }
+  .how-sim .how-steps b { font-size: 24px; }
+  .how-sim .how-steps li > span { display: block; color: #5B5F68; font-size: 17px; line-height: 1.6; }
+  .how-sim .line-sim { grid-column: 2; grid-row: 1 / 4; align-self: center; }
+  .how-sim .how-action { max-width: 440px; }
+  .how-sim .how-action p { text-align: left; word-break: auto-phrase; }
+}
+@media (max-width: 767px) {
+  .how-sim { --gutter: 16px; font-size: 15px; line-height: 1.7; word-break: auto-phrase; }
+  .how-sim .how-action p { word-break: normal; }
+  .how-sim .how-button { min-height: 66px; padding: 10px 62px 10px 22px; font-size: 21px; }
+}
+@media (min-width: 768px) and (max-width: 833px) {
+  .how-sim .how-button { padding: 10px 66px 10px 14px; font-size: 20px; }
+}
+@media (max-width: 359px) { .how-sim .how-steps b { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) {
+  .how-sim .how-rise { transform: none !important; transition: none !important; }
+  .how-sim .how-button::before { display: none; }
+  .how-sim .how-button, .how-sim .how-button-label, .how-sim .how-button::after, .how-sim .how-steps li::before, .how-sim .how-steps b { transition: none; }
+  .how-sim .how-button:hover, .how-sim .how-button:hover::after, .how-sim .how-button:active .how-button-label { transform: none; scale: 1; }
+}

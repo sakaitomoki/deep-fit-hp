@@ -2,16 +2,22 @@ import { useEffect, useRef } from "react";
 import { useLang, useT } from "@/lib/i18n";
 import "./LineDemo.css";
 
-export default function LineDemo() {
+// -1 denotes the static presentation (reduced motion or no observer support).
+export type LineDemoStep = -1 | 0 | 1 | 2;
+type LineDemoProps = { onStepChange?: (step: LineDemoStep) => void };
+
+export default function LineDemo({ onStepChange }: LineDemoProps = {}) {
   const { lang } = useLang();
   // A new language gets a fresh, isolated playback controller and translated DOM.
-  return <LineDemoPlayer key={lang} />;
+  return <LineDemoPlayer key={lang} onStepChange={onStepChange} />;
 }
 
-function LineDemoPlayer() {
+function LineDemoPlayer({ onStepChange }: LineDemoProps) {
   const t = useT();
   const { lang } = useLang();
   const rootRef = useRef<HTMLDivElement>(null);
+  const stepCallback = useRef(onStepChange);
+  useEffect(() => { stepCallback.current = onStepChange; }, [onStepChange]);
 
   useEffect(() => {
     const demo = rootRef.current!;
@@ -76,7 +82,10 @@ function LineDemoPlayer() {
       const time = row.querySelector(".line-meta");
       if (time) clock.textContent = time.lastChild?.textContent ?? "19:30";
     };
-    const instruct = (text: string) => { now.textContent = t(text); };
+    const instruct = (text: string, step: LineDemoStep) => {
+      now.textContent = t(text);
+      stepCallback.current?.(step);
+    };
     const positionTap = (target: HTMLElement, offset = 0) => {
       const box = screen.getBoundingClientRect(), rect = target.getBoundingClientRect();
       const spot = target === submit ? .5 : .74;
@@ -106,7 +115,7 @@ function LineDemoPlayer() {
       marker.hidden = true; marker.classList.remove("is-visible", "is-pressing", "is-rippling");
       tapTarget = undefined;
       draft.replaceChildren(); setPanel("menu"); clock.textContent = "19:30"; talk.scrollTop = 0;
-      instruct("「友だち追加」を押す");
+      instruct("「友だち追加」を押す", 0);
     }
     async function enterDates(id: number) {
       // Sent bubble and typed draft share the exact same template and data-keys.
@@ -137,13 +146,13 @@ function LineDemoPlayer() {
         reset();
         await wait(1300, id); await tap(add, id); add.classList.add("is-added");
         await wait(700, id); friend.classList.add("is-gone");
-        await wait(550, id); instruct("「ここをタップ」を押す"); show(rows[0]);
+        await wait(550, id); instruct("「ここをタップ」を押す", 1); show(rows[0]);
         await wait(1600, id); await tap(part("rich-trial"), id); show(rows[1]);
         await wait(500, id); rows[1].classList.add("is-read");
-        show(rows[2]); instruct("「日時を入力する」を押す");
+        show(rows[2]); instruct("「日時を入力する」を押す", 2);
         await wait(2200, id); await tap(part("date-button"), id);
-        instruct("希望の日時を2つ入れて送信"); await enterDates(id);
-        instruct("スタッフの返事が来たら予約完了");
+        instruct("希望の日時を2つ入れて送信", 2); await enterDates(id);
+        instruct("スタッフの返事が来たら予約完了", 2);
         show(typingRow); await wait(1500, id); typingRow.classList.remove("is-shown");
         show(rows[4]); await wait(4500, id);
       }
@@ -155,7 +164,7 @@ function LineDemoPlayer() {
       paused = false; demo.classList.remove("is-paused");
       toggle.textContent = t("動きを止める"); toggle.setAttribute("aria-pressed", "false");
       reset(); syncPlayback();
-      if (!animate) { clock.textContent = "19:36"; toBottom(); return; }
+      if (!animate) { clock.textContent = "19:36"; stepCallback.current?.(-1); toBottom(); return; }
       void play(run).catch(error => { if (error !== stopped) console.error("LINE demo", error); });
     }
     const onToggle = () => {
