@@ -13,6 +13,7 @@ import { kids } from "./translations/kids";
 import { program } from "./translations/program";
 import { gymSwitch } from "./translations/gymSwitch";
 import { instructors } from "./translations/instructors";
+import { lineDemo } from "./translations/lineDemo";
 
 export const en: Record<string, string> = {
   ...common,
@@ -23,4 +24,5 @@ export const en: Record<string, string> = {
   ...program,
   ...gymSwitch,
   ...instructors,
+  ...lineDemo,
 };

@@ -336,7 +336,7 @@ const heroPlaylist = [
 const openingOfferItems = [
   { id: 1, label: "特典①", title: "体験料", originalPrice: "通常 2,000円", benefit: "無料" },
   { id: 2, label: "特典②", title: "入会金", originalPrice: "通常 10,000円", benefit: "無料" },
-  { id: 3, label: "特典③", title: "事務手数料", originalPrice: "通常 3,000円", benefit: "無料" },
+  { id: 3, label: "特典③", title: "翌月会費", originalPrice: "通常 女性10,000円・男性12,000円", benefit: "無料" },
 ];
 
 function PlanLineButton() {
@@ -357,7 +357,7 @@ function PlanLineButton() {
 function OpeningOfferSection() {
   const t = useT();
   return (
-    <section className="opening-offer-section">
+    <section className="opening-offer-section newyear-offer">
       <div className="opening-offer-section__inner">
         <motion.div
           initial="hidden"
@@ -366,14 +366,15 @@ function OpeningOfferSection() {
           variants={fadeInUp}
           className="opening-offer-section__header"
         >
-          <p className="opening-offer-section__eyebrow text-[24px]">{t("期間限定キャンペーン")}</p>
+          <p className="newyear-offer__greeting">HAPPY NEW YEAR 2027</p>
+          <p className="opening-offer-section__eyebrow">{t("2027 新春初売りキャンペーン")}</p>
           <h2 className="opening-offer-section__title">
-            {t("今日が、")}<br />
+            {t("2027年、")}<br />
             {t("カラダ作りの始まり。")}
-            <span>{t("4大特典")}</span>
+            <span>{t("初売り4大特典")}</span>
           </h2>
           <p className="opening-offer-section__lead">
-            {t("埋まり次第終了。")}<br />
+            {t("先着20名様限定。埋まり次第終了。")}<br />
             {t("まずは無料体験から気軽にどうぞ。")}
           </p>
         </motion.div>
@@ -394,23 +395,9 @@ function OpeningOfferSection() {
                   <p className="opening-offer-card__title">{t(item.title)}</p>
                   <p className="opening-offer-card__original">{t(item.originalPrice)}</p>
                 </div>
-                <div style={{ textAlign: "right", lineHeight: 1 }}>
-                  <p style={{
-                    margin: 0,
-                    fontFamily: "Oswald, sans-serif",
-                    fontSize: "clamp(42px, 5vw, 62px)",
-                    fontWeight: 900,
-                    color: "#D99A40",
-                    lineHeight: 0.9,
-                    letterSpacing: "-0.02em",
-                  }}>¥0</p>
-                  <p style={{
-                    margin: "4px 0 0",
-                    fontSize: 11,
-                    fontWeight: 800,
-                    letterSpacing: "0.12em",
-                    color: "#8C7B72",
-                  }}>{t(item.benefit)}</p>
+                <div className="newyear-offer__free">
+                  <p>¥0</p>
+                  <span>{t(item.benefit)}</span>
                 </div>
               </div>
             </motion.div>
@@ -424,12 +411,12 @@ function OpeningOfferSection() {
           variants={fadeInUp}
           className="opening-offer-section__value"
         >
-          <p className="opening-offer-section__value-label">{t("入会月の節約額")}</p>
-          <p className="opening-offer-section__value-main">{t("最大 15,000円〜")}</p>
-          <p className="opening-offer-section__value-sub">{t("＋月会費永久割引が継続します")}</p>
+          <p className="opening-offer-section__value-label">{t("入会時のおトク額")}</p>
+          <p className="opening-offer-section__value-main">{t("最大 24,000円")}</p>
+          <p className="opening-offer-section__value-sub">{t("＋月会費 永年1,000円OFFがずっと続きます")}</p>
         </motion.div>
 
-        {/* 追加特典 ④⑤ — 大きく目立つカード */}
+        {/* 特典④ — 初売りの月会費割引カード */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -437,81 +424,46 @@ function OpeningOfferSection() {
           variants={staggerContainer}
           className="flex flex-col sm:flex-row gap-5 w-full mt-2 mb-2"
         >
-          {/* 特典④ 残り5名・月会費永久割引 — 明るい今だけキャンペーン */}
-          <motion.div
-            variants={scaleIn}
-            className="flex-1 rounded-3xl overflow-hidden"
-            style={{
-              background: "#ffffff",
-              border: "2.5px solid #EAA53B",
-              boxShadow: "0 14px 40px -16px rgba(234,165,59,0.5)",
-              position: "relative",
-            }}
-          >
-            {/* 今だけキャンペーン コーナーリボン */}
-            <div style={{ position: "absolute", top: 16, right: -42, transform: "rotate(45deg)", background: "linear-gradient(90deg,#E0492B,#F2762F)", color: "#fff", fontSize: 11, fontWeight: 900, letterSpacing: "0.1em", padding: "5px 44px", boxShadow: "0 4px 10px -3px rgba(0,0,0,0.3)", zIndex: 2 }}>
-              {t("今だけ")}
-            </div>
-
-            {/* ヘッダーバンド（オレンジ） */}
-            <div className="px-5 pt-4 pb-4 text-center" style={{ background: "linear-gradient(135deg, #EAA53B 0%, #F5C96A 100%)" }}>
-              <div className="flex items-center justify-center gap-2 mb-2">
-                <span style={{ background: "rgba(255,255,255,0.28)", color: "#ffffff", fontSize: 11, fontWeight: 900, padding: "3px 12px", borderRadius: 999, letterSpacing: "0.1em" }}>{t("特典④")}</span>
-                <span style={{ color: "rgba(255,255,255,0.9)", fontSize: 11, letterSpacing: "0.12em", fontWeight: 700 }}>{t("当日入会限定")}</span>
+          {/* 特典④ 先着20名・月会費永年1,000円OFF */}
+          <motion.div variants={scaleIn} className="newyear-offer__card">
+            {/* 初売り コーナーリボン */}
+            <div className="newyear-offer__ribbon"><span>{t("初売り")}</span></div>
+            {/* 新春の赤いヘッダーバンド */}
+            <div className="newyear-offer__band">
+              <div className="newyear-offer__pills">
+                <span className="newyear-offer__pill">{t("特典④")}</span>
+                <span>{t("当日入会限定")}</span>
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-2 mb-2">
-                <span style={{ background: "#ffffff", color: "#C0392B", fontSize: 12, fontWeight: 900, padding: "4px 14px", borderRadius: 999, letterSpacing: "0.04em" }}>{t("🔥 残り5名")}</span>
-                <span style={{ background: "#ffffff", color: "#B9791B", fontSize: 12, fontWeight: 900, padding: "4px 14px", borderRadius: 999, letterSpacing: "0.04em" }}>{t("⏰ 埋まり次第終了")}</span>
+              <div className="newyear-offer__badges">
+                <span>{t("🎍 先着20名限定")}</span>
+                <span>{t("⏰ 埋まり次第終了")}</span>
               </div>
-              <p style={{
-                color: "#ffffff",
-                fontSize: "clamp(28px,4vw,46px)",
-                fontWeight: 900,
-                lineHeight: 1.05,
-                margin: "2px 0 0",
-                fontFamily: "Oswald, sans-serif",
-                letterSpacing: "0.02em",
-                textShadow: "0 2px 8px rgba(120,70,0,0.22)",
-              }}>
-                {t("月会費が永久にOFF！！")}
-              </p>
+              <p className="newyear-offer__headline">{t("月会費が永年1,000円OFF！！")}</p>
             </div>
-
-            {/* 価格比較 */}
-            <div className="px-5 pt-5 pb-5">
+            <div className="newyear-offer__prices">
               {/* 女性 */}
-              <div className="mb-4">
-                <p style={{ color: "#D99A40", fontSize: 11, fontWeight: 800, letterSpacing: "0.14em", marginBottom: 3 }}>{t("女性フルタイム")}</p>
-                <div className="flex items-baseline gap-2">
-                  <span style={{ color: "#A99C92", fontSize: "clamp(15px,1.8vw,20px)", fontWeight: 700 }}>{t("通常")}</span>
-                  <span style={{ color: "#A99C92", fontSize: "clamp(18px,2.2vw,26px)", fontWeight: 800, textDecoration: "line-through" }}>{t("11,000円")}</span>
-                  <span style={{ color: "#A99C92", fontSize: "clamp(15px,1.8vw,20px)", fontWeight: 700 }}>{t("が")}</span>
+              <div className="newyear-offer__price">
+                <p className="newyear-offer__plan">{t("女性フルタイム")}</p>
+                <div className="newyear-offer__original">
+                  <span>{t("通常")}</span> <s>{t("10,000円")}</s> <span>{t("が")}</span>
                 </div>
-                <div className="flex items-baseline gap-2 mt-0.5">
-                  <span style={{ color: "#3D3530", fontSize: "clamp(16px,1.8vw,20px)", fontWeight: 700 }}>{t("ずっと")}</span>
-                  <span style={{ color: "#D99A40", fontSize: "clamp(32px,4.2vw,50px)", fontWeight: 900, lineHeight: 1, fontFamily: "Oswald, sans-serif" }}>{t("9,000円")}</span>
-                  <span style={{ color: "#3D3530", fontSize: "clamp(14px,1.4vw,17px)", fontWeight: 700 }}>{t("で通い放題！")}</span>
+                <div className="newyear-offer__discount">
+                  <span>{t("ずっと")}</span> <strong>{t("9,000円")}</strong> <span>{t("で通い放題！")}</span>
                 </div>
-                <p style={{ color: "#8C7B72", fontSize: 12, marginTop: 2 }}>{t("（税込 9,900円/月）")}</p>
+                <p className="newyear-offer__tax">{t("（税込 9,900円/月）")}</p>
               </div>
-
               {/* 男性 */}
-              <div style={{ borderTop: "1px solid rgba(234,165,59,0.25)", paddingTop: 14 }}>
-                <p style={{ color: "#D99A40", fontSize: 11, fontWeight: 800, letterSpacing: "0.14em", marginBottom: 3 }}>{t("男性フルタイム")}</p>
-                <div className="flex items-baseline gap-2">
-                  <span style={{ color: "#A99C92", fontSize: "clamp(15px,1.8vw,20px)", fontWeight: 700 }}>{t("通常")}</span>
-                  <span style={{ color: "#A99C92", fontSize: "clamp(18px,2.2vw,26px)", fontWeight: 800, textDecoration: "line-through" }}>{t("13,200円")}</span>
-                  <span style={{ color: "#A99C92", fontSize: "clamp(15px,1.8vw,20px)", fontWeight: 700 }}>{t("が")}</span>
+              <div className="newyear-offer__price">
+                <p className="newyear-offer__plan">{t("男性フルタイム")}</p>
+                <div className="newyear-offer__original">
+                  <span>{t("通常")}</span> <s>{t("12,000円")}</s> <span>{t("が")}</span>
                 </div>
-                <div className="flex items-baseline gap-2 mt-0.5">
-                  <span style={{ color: "#3D3530", fontSize: "clamp(16px,1.8vw,20px)", fontWeight: 700 }}>{t("ずっと")}</span>
-                  <span style={{ color: "#D99A40", fontSize: "clamp(32px,4.2vw,50px)", fontWeight: 900, lineHeight: 1, fontFamily: "Oswald, sans-serif" }}>{t("11,000円")}</span>
-                  <span style={{ color: "#3D3530", fontSize: "clamp(14px,1.4vw,17px)", fontWeight: 700 }}>{t("で通い放題！")}</span>
+                <div className="newyear-offer__discount">
+                  <span>{t("ずっと")}</span> <strong>{t("11,000円")}</strong> <span>{t("で通い放題！")}</span>
                 </div>
-                <p style={{ color: "#8C7B72", fontSize: 12, marginTop: 2 }}>{t("（税込 12,100円/月）")}</p>
+                <p className="newyear-offer__tax">{t("（税込 12,100円/月）")}</p>
               </div>
-
-              <p style={{ color: "#A99C92", fontSize: 11, marginTop: 14, textAlign: "center" }}>{t("継続縛りなし・いつでも退会可")}</p>
+              <p className="newyear-offer__assurance">{t("継続縛りなし・いつでも退会可")}</p>
               <PlanLineButton />
             </div>
           </motion.div>
