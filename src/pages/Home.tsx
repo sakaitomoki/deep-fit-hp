@@ -333,7 +333,7 @@ const heroPlaylist = [
 ];
 
 const openingOfferItems = [
-  { id: 1, label: "特典①", title: "体験料", originalPrice: "通常 2,000円", benefit: "無料" },
+  { id: 1, label: "特典①", title: "体験料", originalPrice: "通常 2,000円", benefit: "インスタフォローで無料" },
   { id: 2, label: "特典②", title: "入会金", originalPrice: "通常 10,000円", benefit: "無料" },
   { id: 3, label: "特典③", title: "翌月会費", originalPrice: "通常 女性10,000円・男性12,000円", benefit: "無料" },
 ];

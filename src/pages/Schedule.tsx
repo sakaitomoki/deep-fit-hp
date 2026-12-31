@@ -379,7 +379,7 @@ export default function Schedule() {
             className="opening-offer-section__cards"
           >
             {[
-              { label: "特典①", title: "体験料", original: "通常 2,000円" },
+              { label: "特典①", title: "体験料", original: "通常 2,000円", benefit: "インスタフォローで無料" },
               { label: "特典②", title: "入会金", original: "通常 10,000円" },
               { label: "特典③", title: "翌月会費", original: "通常 女性10,000円・男性12,000円" },
             ].map((item) => (
@@ -392,7 +392,7 @@ export default function Schedule() {
                   </div>
                   <div className="newyear-offer__free">
                     <p>¥0</p>
-                    <span>{t("無料")}</span>
+                    <span>{t(item.benefit ?? "無料")}</span>
                   </div>
                 </div>
               </motion.div>

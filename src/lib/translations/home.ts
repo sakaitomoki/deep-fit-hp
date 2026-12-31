@@ -27,6 +27,7 @@ export const home: Record<string, string> = {
   "2027 新春初売りキャンペーン": "2027 New Year Sale",
   "2027年、": "Make 2027",
   "初売り4大特典": "4 New Year Perks",
+  "インスタフォローで無料": "Free with an Instagram follow",
   "先着20名様限定。埋まり次第終了。": "First 20 people only. Ends when full.",
   "通常 女性10,000円・男性12,000円": "Usually ¥10,000 (women) / ¥12,000 (men)",
   "入会時のおトク額": "Total savings when you join",
