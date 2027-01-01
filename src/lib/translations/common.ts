@@ -15,6 +15,7 @@ export const common: Record<string, string> = {
 
   // Mobile contact bar
   "電話": "Call",
+  "インスタ": "Insta",
   "体験予約": "Book a Trial",
 
   // Footer

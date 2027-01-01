@@ -1,0 +1,50 @@
+/* Plan explanation: a bottom sheet on phones, a centred panel on wider screens. */
+html:has(.plan-dialog[open]) { overflow: hidden; }
+.tk-home .plan-dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ink); text-align: left; }
+.tk-home .plan-dialog[open] { display: flex; align-items: center; justify-content: center; }
+.tk-home .plan-dialog::backdrop { background: rgb(20 22 26 / .72); }
+.tk-home .plan-dialog-sheet { position: relative; display: flex; width: min(100% - 40px,560px); max-height: calc(100% - 48px); border-radius: 22px; background: #FFF; overflow: hidden; animation: plan-sheet-in .45s cubic-bezier(.16,1,.3,1) both; }
+.tk-home .plan-dialog-scroll { flex: 1; min-width: 0; overflow-y: auto; overscroll-behavior: contain; }
+.tk-home .plan-dialog-close { position: absolute; z-index: 2; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: #FFF; cursor: pointer; }
+.tk-home .plan-dialog-close svg { width: 22px; height: 22px; }
+.tk-home .plan-dialog :is(a,button):focus-visible { outline: 3px solid #0067C5; outline-offset: 3px; }
+.tk-home .plan-dialog .plan-dialog-head.fee-card { min-height: 0; padding: 22px 24px; transition: none; }
+.tk-home .plan-dialog .plan-dialog-head:hover { translate: none; box-shadow: none; }
+.tk-home .plan-dialog-head .fee-card-tags { padding-right: 52px; }
+.tk-home .plan-dialog-label { margin: 14px 0 0; font: 400 30px/1.25 var(--display); letter-spacing: -.03em; }
+.tk-home .plan-dialog-name { margin: 2px 0 0; font-size: 15px; font-weight: 700; }
+.tk-home .plan-dialog-body { padding: 26px 24px calc(28px + env(safe-area-inset-bottom)); }
+.tk-home .plan-dialog-body h3 { margin: 0; font: 900 clamp(22px,5.6vw,27px)/1.45 var(--body); letter-spacing: 0; word-break: auto-phrase; text-wrap: balance; }
+.tk-home .plan-dialog-text { margin: 12px 0 0; font-size: 15px; font-weight: 500; line-height: 1.85; text-wrap: pretty; }
+.tk-home .plan-dialog-costs { width: 100%; margin-top: 20px; border-collapse: collapse; line-height: 1.4; }
+.tk-home .plan-dialog-costs :is(th,td) { padding: 11px 0 11px 10px; border-bottom: 1px solid #22242A26; text-align: right; vertical-align: middle; }
+.tk-home .plan-dialog-costs :is(th,td):last-child { padding-right: 8px; }
+.tk-home .plan-dialog-costs thead th { padding-block: 0 6px; font-size: 13px; font-weight: 900; }
+.tk-home .plan-dialog-costs tbody th { padding-left: 8px; font-size: 14px; font-weight: 700; text-align: left; word-break: auto-phrase; }
+.tk-home .plan-dialog-costs td { font-size: 19px; font-weight: 900; white-space: nowrap; }
+.tk-home .plan-dialog-costs td small { margin-inline: 2px; font-size: 12px; font-weight: 900; }
+.tk-home .plan-dialog-costs .is-visit { background: #FFF0BF; }
+.tk-home .plan-dialog-costs .is-visit td { font-size: 24px; }
+.tk-home .plan-dialog-costs .is-saving td { color: #C2185B; }
+.tk-home .plan-dialog-body h4 { margin: 26px 0 10px; font: 900 16px/1.5 var(--body); }
+.tk-home .plan-dialog-body ul { margin: 0; padding: 0; list-style: none; }
+.tk-home .plan-dialog-fits { display: grid; gap: 8px; }
+.tk-home .plan-dialog-fits li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; font-weight: 700; line-height: 1.6; }
+.tk-home .plan-dialog-fits svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: #0067C5; stroke-width: 3; }
+.tk-home .plan-dialog-includes { display: flex; flex-wrap: wrap; gap: 8px; }
+.tk-home .plan-dialog-includes li { padding: 5px 12px; border: 1px solid #22242A40; border-radius: 999px; font-size: 14px; font-weight: 700; }
+.tk-home .plan-dialog-note { margin: 12px 0 0; font-size: 13px; line-height: 1.7; }
+.tk-home .plan-dialog .tk-line-button { width: 100%; margin-top: 26px; }
+.tk-home .plan-dialog-all { display: block; width: fit-content; margin: 14px auto 0; padding: 10px; color: inherit; font-size: 15px; font-weight: 900; text-underline-offset: 4px; }
+@media (max-width: 767px) {
+  .tk-home .plan-dialog[open] { align-items: flex-end; }
+  .tk-home .plan-dialog-sheet { width: 100%; max-height: calc(100% - 44px - env(safe-area-inset-top)); border-radius: 22px 22px 0 0; }
+  .tk-home .plan-dialog .plan-dialog-head.fee-card { padding: 20px 18px; }
+  .tk-home .plan-dialog-body { padding-inline: 18px; }
+  .tk-home .plan-dialog-costs tbody th { font-size: 13px; }
+  .tk-home .plan-dialog-costs td { font-size: 17px; }
+  .tk-home .plan-dialog-costs .is-visit td { font-size: 21px; }
+  .tk-home .plan-dialog-costs :is(th,td) { padding-left: 6px; }
+}
+@keyframes plan-sheet-in { from { opacity: 0; transform: translateY(60px); } }
+@media (prefers-reduced-motion: reduce) { .tk-home .plan-dialog-sheet { animation: none; } }

@@ -1,12 +1,12 @@
 import type { MouseEvent } from "react";
 import { useLocation } from "wouter";
-import { Clock3, JapaneseYen, Menu } from "lucide-react";
-import { SiLine } from "react-icons/si";
+import { CalendarDays, JapaneseYen, Phone } from "lucide-react";
+import { SiInstagram, SiLine } from "react-icons/si";
 import { gymConfig } from "@/lib/gymConfig";
 import { useT } from "@/lib/i18n";
 import "./MobileContactBar.css";
 
-export default function MobileContactBar({ menuOpen, onMenuToggle }: { menuOpen: boolean; onMenuToggle: (opener: HTMLButtonElement) => void }) {
+export default function MobileContactBar() {
   const t = useT();
   const [location] = useLocation();
   const home = location === "/";
@@ -21,9 +21,10 @@ export default function MobileContactBar({ menuOpen, onMenuToggle }: { menuOpen:
     section.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
   return <nav className="tk-mobile-bar" aria-label={t("モバイルメニュー")}>
-    <a href={timetable} data-testid="mobile-bar-timetable" onClick={event => scrollToSection(event, "timetable")}><Clock3 aria-hidden="true" /><span>{t("時間割")}</span></a>
+    <a href={timetable} data-testid="mobile-bar-timetable" onClick={event => scrollToSection(event, "timetable")}><CalendarDays aria-hidden="true" /><span>{t("時間割")}</span></a>
     <a href={prices} data-testid="mobile-bar-plans" onClick={event => scrollToSection(event, home ? "prices" : "price-plans")}><JapaneseYen aria-hidden="true" /><span>{t("料金")}</span></a>
     <a className="tk-mobile-bar-line" href={gymConfig.sns.line} target="_blank" rel="noopener noreferrer" data-testid="mobile-bar-line"><span className="tk-mobile-hint">{t("「体験希望」をタップするだけ")}</span><span className="tk-mobile-action"><SiLine aria-hidden="true" /><span>{t("LINEで体験予約")}</span></span></a>
-    <button type="button" onClick={event => onMenuToggle(event.currentTarget)} aria-controls="site-mobile-menu" aria-expanded={menuOpen}><Menu aria-hidden="true" /><span>{t("メニュー")}</span></button>
+    <a className="tk-mobile-bar-phone" href={`tel:${gymConfig.phone}`} data-testid="mobile-bar-phone" aria-label={`${t("電話")} ${gymConfig.phone}`}><Phone aria-hidden="true" /><span>{t("電話")}</span></a>
+    <a className="tk-mobile-bar-instagram" href={gymConfig.sns.instagram} target="_blank" rel="noopener noreferrer" data-testid="mobile-bar-instagram" aria-label="Instagram"><span className="tk-mobile-instagram-mark"><SiInstagram aria-hidden="true" /></span><span>{t("インスタ")}</span></a>
   </nav>;
 }

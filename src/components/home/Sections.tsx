@@ -6,7 +6,6 @@ import ScheduleBoard from "@/components/ScheduleBoard";
 import { gymConfig } from "@/lib/gymConfig";
 import { useT } from "@/lib/i18n";
 import faq from "@/lib/homeFaq.json";
-import { testimonials } from "./data";
 import { GOOGLE_REVIEWS_URL, GoogleG, Heading, LineButton, TrialNudge } from "./ui";
 
 const worries = [
@@ -54,7 +53,7 @@ export function Classes() {
 }
 export function Voices() {
   const t = useT();
-  return <section className="voices section-space"><div className="tk-container"><Heading phrases={["実際に通っている", "方の声。"]} /><p className="voices-lead">{t("DEEP.FITの口コミは、Googleで読めます。入会前に、ぜひのぞいてみてください。")}</p><div className="voice-list">{testimonials.map(item => <figure key={item.meta} data-reveal><figcaption>{t(item.meta)}</figcaption><blockquote>{t(item.text)}</blockquote></figure>)}</div><div className="voices-google" data-reveal><a className="google-reviews-button" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" data-testid="link-google-reviews"><GoogleG className="google-reviews-logo" /><span><small>{t("もっと見たい方は")}</small>{t("Googleの口コミを見る")}</span><span className="google-reviews-arrow" aria-hidden="true">↗</span></a></div></div></section>;
+  return <section className="voices section-space"><div className="tk-container"><Heading phrases={["実際に通っている", "方の声。"]} /><p className="voices-lead">{t("DEEP.FITの口コミは、Googleで読めます。入会前に、ぜひのぞいてみてください。")}</p><div className="voices-google" data-reveal><a className="google-reviews-button" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" data-testid="link-google-reviews"><GoogleG className="google-reviews-logo" /><span><small>{t("通っている方の本音を読む")}</small>{t("Googleの口コミを見る")}</span><span className="google-reviews-arrow" aria-hidden="true">↗</span></a></div></div></section>;
 }
 export function FAQ() {
   const t = useT();
@@ -62,7 +61,7 @@ export function FAQ() {
 }
 export function Store() {
   const t = useT();
-  return <section className="store section-space" id="store"><div className="tk-container"><Heading phrases={["尼崎店の", "店舗情報"]} /><dl className="store-details"><div><dt>{t("住所")}</dt><dd>{t(gymConfig.address)}</dd></div><div><dt>{t("アクセス")}</dt><dd>{gymConfig.access.map(item => <p key={item}>{t(item)}</p>)}</dd></div><div><dt>{t("営業時間")}</dt><dd>{gymConfig.hoursDisplay.filter(item => item.label !== "定休日").map(item => <p className="store-hours" key={item.label}><span>{t(item.label)}</span><span>{t(item.time)}</span></p>)}</dd></div><div><dt>{t("定休日")}</dt><dd>{t(gymConfig.hoursDisplay.find(item => item.label === "定休日")!.time)}</dd></div><div><dt>{t("電話")}</dt><dd><a href={`tel:${gymConfig.phone}`}>{gymConfig.phone}</a></dd></div></dl><iframe className="store-map" src={gymConfig.googleMapsUrl} title={t("DEEP.FIT 地図")} loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" /></div></section>;
+  return <section className="store section-space" id="store"><div className="tk-container"><Heading phrases={["尼崎店への", "アクセス"]} /><p className="store-access" data-reveal>{t("JR尼崎駅 徒歩10分")}</p><iframe className="store-map" src={gymConfig.googleMapsUrl} title={t("DEEP.FIT 地図")} loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" /></div></section>;
 }
 export function InstagramBand() {
   const t = useT();

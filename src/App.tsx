@@ -103,8 +103,8 @@ function App() {
             <main className="overflow-x-clip">
               <Router />
             </main>
-            <div className="pb-[calc(70px+env(safe-area-inset-bottom))] lg:pb-0"><Footer /></div>
-            <MobileContactBar menuOpen={menuOpen} onMenuToggle={toggleMenu} />
+            <div className="bg-[#2C1F10] pb-[calc(78px+env(safe-area-inset-bottom))] lg:pb-0"><Footer /></div>
+            <MobileContactBar />
             <MenuDrawer open={menuOpen} onClose={closeMenu} onNavigate={() => setMenuOpen(false)} />
             <LineBookingDialog />
           </WouterRouter>

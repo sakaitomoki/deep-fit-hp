@@ -16,6 +16,7 @@ import { instructors } from "./translations/instructors";
 import { appDemo } from "./translations/appDemo";
 import { lineDemo } from "./translations/lineDemo";
 import { lineDialog } from "./translations/lineDialog";
+import { planDetails } from "./translations/planDetails";
 
 export const en: Record<string, string> = {
   ...common,
@@ -28,5 +29,6 @@ export const en: Record<string, string> = {
   ...instructors,
   ...lineDemo,
   ...lineDialog,
+  ...planDetails,
   ...appDemo,
 };
