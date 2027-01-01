@@ -23,7 +23,7 @@ export default function MobileContactBar({ menuOpen, onMenuToggle }: { menuOpen:
   return <nav className="tk-mobile-bar" aria-label={t("モバイルメニュー")}>
     <a href={timetable} data-testid="mobile-bar-timetable" onClick={event => scrollToSection(event, "timetable")}><Clock3 aria-hidden="true" /><span>{t("時間割")}</span></a>
     <a href={prices} data-testid="mobile-bar-plans" onClick={event => scrollToSection(event, home ? "prices" : "price-plans")}><JapaneseYen aria-hidden="true" /><span>{t("料金")}</span></a>
-    <a className="tk-mobile-bar-line" href={gymConfig.sns.line} target="_blank" rel="noopener noreferrer" data-testid="mobile-bar-line"><span className="tk-mobile-hint">{t("「体験希望」と送るだけ")}</span><span className="tk-mobile-action"><SiLine aria-hidden="true" /><span>{t("LINEで体験予約")}</span></span></a>
+    <a className="tk-mobile-bar-line" href={gymConfig.sns.line} target="_blank" rel="noopener noreferrer" data-testid="mobile-bar-line"><span className="tk-mobile-hint">{t("「体験希望」をタップするだけ")}</span><span className="tk-mobile-action"><SiLine aria-hidden="true" /><span>{t("LINEで体験予約")}</span></span></a>
     <button type="button" onClick={event => onMenuToggle(event.currentTarget)} aria-controls="site-mobile-menu" aria-expanded={menuOpen}><Menu aria-hidden="true" /><span>{t("メニュー")}</span></button>
   </nav>;
 }

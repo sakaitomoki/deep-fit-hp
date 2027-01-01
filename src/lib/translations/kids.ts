@@ -5,7 +5,7 @@ export const kids: Record<string, string> = {
   "キッズクラスについて": "About the Kids Class",
   "キックボクシングの動きを取り入れながら、楽しく体を動かせるお子さま向けのプログラムです。": "A program for kids that incorporates kickboxing movements for fun, active exercise.",
   "運動そのものだけでなく、礼儀や挨拶といったスポーツの基礎も学びながら、基礎体力を養っていきます。": "Beyond exercise itself, kids learn manners and greetings as the basics of sport while building fundamental fitness.",
-  "対象は小学1年生〜中学3年生。60分のクラスで、初めてのお子さまでも楽しく参加いただけます。": "Open to grades 1-9 (elementary to junior high). Classes run 60 minutes, and first-timers are welcome to join the fun.",
+  "対象は小学1年生〜中学3年生。初めてのお子さまでも楽しく参加いただけます。": "Open to grades 1-9 (elementary to junior high). First-timers are welcome to join the fun.",
   "DEEP.FITのキッズクラスでお子さまが楽しくトレーニング": "Kids training and having fun in DEEP.FIT's Kids Class",
   "楽しく体を動かす": "Fun, Active Movement",
   "キックボクシングの動きを取り入れながら、楽しみながら体を動かせるプログラムです。": "A program that uses kickboxing movements so kids can enjoy staying active.",
@@ -26,10 +26,9 @@ export const kids: Record<string, string> = {
   "土曜14:00〜15:00は、保護者の方も一緒に参加できる「親子キッズクラス」を開催しています。お子さまと一緒に体を動かす時間をお楽しみください。": "On Saturdays from 2:00-3:00pm, we hold a \"Parent & Child Kids Class\" that parents can join too. Enjoy some active time together with your child.",
   "親子で通いやすい「親子キック会員」もご用意しています。": "We also offer a \"Parent & Child Kick Membership\" designed for families to attend together.",
   "親子キック会員": "Parent & Child Kick Membership",
-  "2名まで / 月（税込）": "up to 2 people / month (tax included)",
+  "保護者2名まで / 月（税込）": "for up to 2 parents / month (tax included)",
   "料金": "Pricing",
   "キッズクラス": "Kids Class",
-  "小学1年生〜中学3年生まで": "Grades 1-9 (elementary to junior high)",
   "月4回": "4 times / month",
   "/ 月（税込）": "/ month (tax included)",
   "通い放題": "Unlimited",
@@ -48,7 +47,6 @@ export const kids: Record<string, string> = {
   "土曜日も。": "and on Saturdays.",
   "LINEで親子クラスを相談する": "Ask about family classes on LINE",
   "キッズの料金も、": "Kids pricing.",
-  "2名まで / 月": "up to 2 people / month",
   "まずは、体験から。": "Start with a trial.",
   "無料": "Free"
 };

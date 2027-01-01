@@ -99,7 +99,7 @@ export default function Instructors() {
       <section className="booking section-space"><div className="page-container">
         <p className="eyebrow">Join Us</p><Heading phrases={["一緒にトレーニングしませんか？"]} />
         <p className="booking-lead">{t("経験豊富なインストラクターが、あなたの目標達成を全力でサポートします。")}</p>
-        <p className="booking-message">{t("LINEで「体験希望」と送るだけ。スタッフが日時をご案内します。")}</p>
+        <p className="booking-message">{t("LINEで「体験希望」をタップするだけ。スタッフが日時をご案内します。")}</p>
         <LineButton testId="button-cta-instructors">{t("無料体験を予約する")}</LineButton>
         <p className="fine-print">{t("体験料は通常2,000円。インスタフォローで無料です。")}</p><p>{t("インスタフォローで体験無料。無理な勧誘はありません。")}</p>
       </div></section>

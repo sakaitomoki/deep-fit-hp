@@ -32,7 +32,7 @@ const planChecks = [
 ];
 
 const flowSteps = [
-  { image: "/images/about-flow-line.webp", alt: "スマホのLINEで「体験希望」と送るだけで体験予約できるイラスト", title: "LINEで体験予約", text: "「体験希望」と送るだけ。スタッフが返信します。" },
+  { image: "/images/about-flow-line.webp", alt: "スマホのLINEで「体験希望」をタップするだけで体験予約できるイラスト", title: "LINEで体験予約", text: "「体験希望」をタップするだけ。スタッフが返信します。" },
   { image: "/images/about-flow-trial.webp", alt: "インストラクターの持つミットにパンチを打つ女性のイラスト", title: "体験レッスン", text: "動きやすい服装と水分のみで体験できます。グローブは無料で貸し出します。" },
   { image: "/images/about-flow-join.webp", alt: "「ゆっくりご検討くださいね」とインストラクターが案内するイラスト", title: "ご入会（任意）", text: "体験後、当日入会でキャンペーンが適用されます。無理な勧誘はありません。" },
 ];
@@ -160,7 +160,7 @@ export default function About() {
       </div></section>
 
       <section className="booking section-space"><div className="page-container">
-        <Heading phrases={["まずは、", "体験してみませんか。"]} /><p className="booking-lead">{t("「体験希望」と送るだけ。スタッフが返信します。")}</p>
+        <Heading phrases={["まずは、", "体験してみませんか。"]} /><p className="booking-lead">{t("「体験希望」をタップするだけ。スタッフが返信します。")}</p>
         <LineButton /><p className="fine-print">{t("体験料は通常2,000円。インスタフォローで無料です。")}</p><p>{t("インスタフォローで体験無料。無理な勧誘はありません。")}</p>
       </div></section>
     </div>

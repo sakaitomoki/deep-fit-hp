@@ -30,7 +30,7 @@ export const instructors: Record<string, string> = {
   "一緒にトレーニングしませんか？": "Ready to train with us?",
   "経験豊富なインストラクターが、あなたの目標達成を全力でサポートします。": "Our experienced instructors will fully support you in reaching your goals.",
   "無料体験を予約する": "Book a Free Trial",
-  "LINEで「体験希望」と送るだけ。スタッフが日時をご案内します。": "Send “体験希望” (trial request) on LINE. Our staff will help you arrange a time.",
+  "LINEで「体験希望」をタップするだけ。スタッフが日時をご案内します。": "Tap “体験希望” (trial request) on LINE. Our staff will help you arrange a time.",
   "体験料は通常2,000円。インスタフォローで無料です。": "A trial normally costs ¥2,000. Follow us on Instagram to try it for free.",
   "インスタフォローで体験無料。無理な勧誘はありません。": "Follow us on Instagram for a free trial. There’s no pressure to join."
 };

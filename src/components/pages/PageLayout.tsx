@@ -66,7 +66,7 @@ export function TrialCard({ phone = false }: { phone?: boolean }) {
     <p>{t("インスタフォローで体験無料")}</p><p className="fine-print">{t("※初回限り・要予約")}</p>
     <InstagramLink>@deep.amagasaki</InstagramLink>
     <LineButton testId="button-trial-line">{t("LINEで体験予約（おすすめ）")}</LineButton>
-    <p className="fine-print">{t("友だち追加をして「体験希望」と送ると、スタッフが日時をご案内します。")}</p>
+    <p className="fine-print">{t("友だち追加をして「体験希望」をタップすると、スタッフが日時をご案内します。")}</p>
     {phone && <a className="text-link" href={`tel:${gymConfig.phone}`} data-testid="button-trial-phone">{gymConfig.phone}</a>}
   </div>;
 }

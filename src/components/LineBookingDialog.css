@@ -1,0 +1,40 @@
+/* LINE booking dialog with confetti, ported from the Tsukaguchi reservation dialog. */
+.line-dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 28px 20px; border: 0; background: transparent; color: #22242A; font-family: 'Zen Kaku Gothic New',sans-serif; font-size: 16px; line-height: 1.7; overflow-y: auto; overscroll-behavior: contain; }
+.line-dialog[open] { display: grid; }
+.line-dialog::backdrop { background: rgb(34 36 42 / .8); }
+.line-dialog-confetti { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+.line-dialog-content { display: grid; grid-template-columns: 340px minmax(0,1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: clamp(28px,4vw,56px); width: min(100%,1040px); margin: auto; padding: clamp(24px,3vw,44px); background: #FFF; }
+.line-dialog-demo { grid-area: 1 / 1 / -1 / 2; align-self: center; }
+.line-dialog-demo .line-sim { width: 100%; margin-inline: auto; }
+.line-dialog-main { grid-area: 2 / 2; }
+.line-dialog h2 { margin: 0 0 18px; font: 400 clamp(30px,3.2vw,46px)/1.3 'Dela Gothic One',sans-serif; letter-spacing: 0; }
+.line-dialog h2 > span { display: inline-block; animation: line-dialog-rise .8s cubic-bezier(.16,1,.3,1) both; }
+.line-dialog h2 > span:nth-of-type(2) { animation-delay: .1s; }
+.line-dialog h2 > span:nth-of-type(3) { animation-delay: .2s; }
+@keyframes line-dialog-rise { from { opacity: 0; transform: translateY(60%); } }
+#line-dialog-description { max-width: 36em; margin: 0 0 20px; font-weight: 700; }
+.line-dialog-mobile { display: none; }
+.line-dialog-button { display: flex; align-items: center; justify-content: center; gap: .5em; min-height: 62px; padding: 10px 22px; border-radius: 999px; background: linear-gradient(180deg,#12D466 0%,#06C755 45%,#04AE49 100%); color: #FFF; font-size: 20px; font-weight: 900; text-decoration: none; box-shadow: inset 0 1px 0 #ffffff73,0 14px 26px -10px #005f2899; }
+.line-dialog-button svg { flex: none; width: 1.4em; height: 1.4em; }
+.line-dialog-help { margin: 10px 0 0; font-size: 14px; line-height: 1.6; text-align: center; }
+.line-dialog-qr { display: flex; align-items: center; gap: 28px; margin-block: 24px; }
+.line-dialog-qr img { flex: none; width: 190px; height: 190px; }
+.line-dialog-qr p { flex: 1; min-width: 0; margin: 0; }
+.line-dialog-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 20px; border: 2px solid currentColor; color: inherit; font-weight: 900; text-decoration: none; }
+.line-dialog-close { min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 900; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.line-dialog-close { grid-area: 3 / 2; justify-self: start; margin-top: 8px; }
+.line-dialog :is(a,button):focus-visible { outline: 3px solid #0067C5; outline-offset: 4px; }
+@media (pointer: coarse), (max-width: 767px) {
+  .line-dialog-mobile { display: block; }
+  .line-dialog-desktop { display: none; }
+}
+@media (max-width: 899px) {
+  .line-dialog { padding: calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom)); }
+  .line-dialog-content { display: flex; flex-direction: column; align-items: stretch; padding: 22px 10px 16px; }
+  .line-dialog-main { padding-inline: 8px; }
+  .line-dialog h2 { margin-bottom: 12px; font-size: clamp(27px,6.5vw,36px); }
+  #line-dialog-description { margin-bottom: 14px; line-height: 1.6; }
+  .line-dialog-demo { align-self: stretch; margin-block: 14px; }
+  .line-dialog-close { align-self: center; margin-top: 0; padding-inline: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .line-dialog h2 > span { animation: none; } }

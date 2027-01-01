@@ -5,7 +5,7 @@ import { seoConfig } from "@/lib/gymConfig";
 import Hero from "@/components/home/Hero";
 import Campaign, { CampaignOffers } from "@/components/home/Campaign";
 import Prices from "@/components/home/Prices";
-import { Reassurance, Classes, Trainer, Voices, FAQ, Store, InstagramBand, FirstVisit, FinalReserve } from "@/components/home/Sections";
+import { Reassurance, Classes, Voices, FAQ, Store, InstagramBand, FirstVisit, FinalReserve } from "@/components/home/Sections";
 import "@/components/home/home.css";
 
 export default function Home() {
@@ -29,7 +29,6 @@ export default function Home() {
       <CampaignOffers />
       <Reassurance />
       <Classes />
-      <Trainer />
       <Voices />
       <Prices />
       <FAQ />

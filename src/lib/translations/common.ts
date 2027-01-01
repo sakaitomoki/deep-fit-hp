@@ -61,4 +61,5 @@ export const common: Record<string, string> = {
   "月8回まで": "Up to 8 visits per month",
   "DEEP.FIT サーキットトレーニング×キックボクシングジム": "DEEP.FIT Circuit Training × Kickboxing Gym",
   "DEEP.FIT - JR尼崎駅徒歩10分のサーキットトレーニング×キックボクシングジム": "DEEP.FIT — Circuit Training × Kickboxing Gym, a 10-minute walk from JR Amagasaki Station",
+  "インスタグラムはこちら": "See our Instagram",
 };

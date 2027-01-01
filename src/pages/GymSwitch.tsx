@@ -112,7 +112,7 @@ export default function GymSwitch() {
 
       <section className="booking section-space"><div className="page-container">
         <Heading phrases={["お申し込み・お問い合わせ"]} /><p className="booking-lead">{t("乗り換えのご相談は、LINEから。スタッフが返信します。")}</p>
-        <div className="booking-actions"><LineButton testId="button-gymswitch-line">{t("LINEで問い合わせる")}</LineButton><a href={`tel:${gymConfig.phone}`} data-testid="button-gymswitch-phone" className="phone-button"><Phone aria-hidden="true" />{gymConfig.phone}</a></div>
+        <div className="booking-actions"><LineButton testId="button-gymswitch-line" inquiry>{t("LINEで問い合わせる")}</LineButton><a href={`tel:${gymConfig.phone}`} data-testid="button-gymswitch-phone" className="phone-button"><Phone aria-hidden="true" />{gymConfig.phone}</a></div>
       </div></section>
     </div>
   </>;

@@ -9,7 +9,7 @@ const TARGETS = [
   "main .how-layout > *:not(h2)",
   "main [data-reveal]:not(h2)",
 ].join(",");
-const SKIP = ".hero, .hero-media, .line-sim *, .schedule-board *, [aria-hidden='true'] img, footer";
+const SKIP = ".hero, .hero-media, .line-sim *, .app-sim *, .schedule-board *, [aria-hidden='true'] img, footer";
 
 export function useScrollReveal() {
   useEffect(() => {

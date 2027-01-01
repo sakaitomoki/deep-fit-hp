@@ -8,6 +8,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import MobileContactBar from "@/components/MobileContactBar";
+import MenuDrawer from "@/components/MenuDrawer";
+import LineBookingDialog from "@/components/LineBookingDialog";
 import { useMagnets } from "@/lib/useMagnets";
 import { useScrollReveal } from "@/lib/useScrollReveal";
 
@@ -76,7 +78,8 @@ function App() {
   const menuOpener = useRef<HTMLButtonElement | null>(null);
   const closeMenu = () => {
     setMenuOpen(false);
-    menuOpener.current?.focus();
+    // The page behind the drawer stays inert until the next render.
+    requestAnimationFrame(() => menuOpener.current?.focus({ preventScroll: true }));
   };
   const toggleMenu = (opener: HTMLButtonElement) => {
     if (menuOpen) closeMenu();
@@ -102,6 +105,8 @@ function App() {
             </main>
             <div className="pb-[calc(70px+env(safe-area-inset-bottom))] lg:pb-0"><Footer /></div>
             <MobileContactBar menuOpen={menuOpen} onMenuToggle={toggleMenu} />
+            <MenuDrawer open={menuOpen} onClose={closeMenu} onNavigate={() => setMenuOpen(false)} />
+            <LineBookingDialog />
           </WouterRouter>
           <Toaster />
         </TooltipProvider>

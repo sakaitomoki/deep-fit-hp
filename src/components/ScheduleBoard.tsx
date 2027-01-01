@@ -6,7 +6,7 @@ export type ScheduleBlock = {
   end: number;
   label: string;
   sublabel?: string;
-  color: "fitness" | "personal" | "kids" | "oyako" | "taiai" | "closed" | "free";
+  color: "fitness" | "kids" | "oyako" | "taiai" | "closed" | "free";
 };
 
 const dayOrder = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
@@ -47,17 +47,17 @@ const scheduleBlocks: Record<string, ScheduleBlock[]> = {
     { start: 17,   end: 22,   label: "フィットネス", color: "fitness" },
   ],
   sat: [
-    { start: 6,    end: 10,   label: "パーソナル", sublabel: "予約制", color: "personal" },
+    { start: 6,    end: 10,   label: "フリー", color: "free" },
     { start: 10,   end: 14,   label: "フィットネス", color: "fitness" },
     { start: 14,   end: 15,   label: "親子キッズクラス", color: "oyako" },
-    { start: 15,   end: 19.5, label: "パーソナル", sublabel: "予約制", color: "personal" },
+    { start: 15,   end: 19.5, label: "フリー", color: "free" },
     { start: 19.5, end: 21,   label: "サーキット・対人", sublabel: "ドロップイン可", color: "taiai" },
-    { start: 21,   end: 22,   label: "パーソナル", sublabel: "予約制", color: "personal" },
+    { start: 21,   end: 22,   label: "フリー", color: "free" },
   ],
   sun: [
-    { start: 6,  end: 10, label: "パーソナル", sublabel: "予約制", color: "personal" },
+    { start: 6,  end: 10, label: "フリー", color: "free" },
     { start: 10, end: 14, label: "フィットネス", color: "fitness" },
-    { start: 14, end: 22, label: "パーソナル", sublabel: "予約制", color: "personal" },
+    { start: 14, end: 22, label: "フリー", color: "free" },
   ],
 };
 
@@ -66,7 +66,6 @@ const TABLE_END = 22;
 export const colorStyles: Record<ScheduleBlock["color"], { fill: string; ink: string; shadow: string }> = {
   fitness: { fill: "#F5BC00", ink: "#22242A", shadow: "#0067C5" },
   free: { fill: "#D1126E", ink: "#FFFFFF", shadow: "#F5BC00" },
-  personal: { fill: "#0067C5", ink: "#FFFFFF", shadow: "#F5BC00" },
   kids: { fill: "#06A55A", ink: "#FFFFFF", shadow: "#F5BC00" },
   oyako: { fill: "#F28C28", ink: "#FFFFFF", shadow: "#F5BC00" },
   taiai: { fill: "#22242A", ink: "#FFFFFF", shadow: "#F5BC00" },
@@ -75,7 +74,7 @@ export const colorStyles: Record<ScheduleBlock["color"], { fill: string; ink: st
 
 const dayNames = ["月曜", "火曜", "水曜", "木曜", "金曜", "土曜", "日曜"];
 const classDestinations: Partial<Record<ScheduleBlock["color"], string>> = {
-  fitness: "class-fitness", personal: "class-personal", kids: "class-kids", oyako: "class-kids",
+  fitness: "class-fitness", kids: "class-kids", oyako: "class-kids",
 };
 
 function formatTime(h: number) {

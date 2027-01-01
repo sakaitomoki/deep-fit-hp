@@ -17,19 +17,11 @@
 .tk-home.tk-page.tk-schedule .schedule-legend li { display: flex; align-items: center; gap: 10px; }
 .tk-home.tk-page.tk-schedule .schedule-legend li > span { flex: none; width: 16px; height: 16px; border: 1px solid #22242A33; }
 .tk-home.tk-page.tk-schedule .detailed-condition { font-size: 14px; margin-top: 10px; }
-.tk-home.tk-page.tk-schedule .detailed-benefits { list-style: none; padding: 0; margin-top: 24px; font-size: 15px; }
-.tk-home.tk-page.tk-schedule .detailed-benefits li::before { content: '✓'; margin-right: 8px; }
 .tk-home.tk-page.tk-schedule .fee-card { min-height: 620px; }
 .tk-home.tk-page.tk-schedule .fee-card[data-metal="silver"] { min-height: 660px; }
 .tk-home.tk-page.tk-schedule .fee-card[data-metal="gold"] { min-height: 700px; }
 .tk-home.tk-page.tk-schedule .fee-card:hover { translate: none; box-shadow: none; }
-.tk-home.tk-page.tk-schedule .detailed-plan { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px; padding-block: 32px; border-top: 2px solid var(--ink); }
-.tk-home.tk-page.tk-schedule .detailed-plan h4, .tk-home.tk-page.tk-schedule .detailed-dual h4 { font: 400 clamp(24px,2.6vw,36px)/1.4 var(--display); margin-bottom: 12px; }
-.tk-home.tk-page.tk-schedule .detailed-plan .detailed-benefits { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 0; }
-.tk-home.tk-page.tk-schedule .detailed-dual { background: var(--ink); color: white; padding: clamp(24px,4vw,50px); margin-top: 24px; }
-.tk-home.tk-page.tk-schedule .detailed-dual .single-amount { display: block; margin-top: 24px; }
-.tk-home.tk-page.tk-schedule .detailed-kids-personal { align-items: start; }
-.tk-home.tk-page.tk-schedule .detailed-kids-personal .page-note { margin-bottom: 24px; }
+.tk-home.tk-page.tk-schedule .fee-card[data-tone] { min-height: 480px; }
 .tk-home.tk-page.tk-schedule .prices .page-trial { margin-top: 56px; }
 .tk-home.tk-page.tk-schedule .schedule-notes { background: white; }
 .tk-home.tk-page.tk-schedule .schedule-facility { background: var(--yellow); }
@@ -39,7 +31,7 @@
 .tk-home.tk-page.tk-schedule .schedule-access { border-top: 2px solid currentColor; padding-top: 36px; margin-top: 60px; }
 @media (max-width: 900px) {
   .tk-home.tk-page.tk-schedule .fee-plans { grid-template-columns: minmax(0,1fr); align-items: stretch; }
-  .tk-home.tk-page.tk-schedule .fee-card[data-metal] { min-height: 0; }
+  .tk-home.tk-page.tk-schedule .fee-card:is([data-metal],[data-tone]) { min-height: 0; }
   .tk-home.tk-page.tk-schedule .fee-card .fee-amounts { margin-top: 24px; }
 }
 @media (max-width: 600px) {
@@ -50,12 +42,12 @@
   .tk-home.tk-page.tk-schedule .schedule-class-media > span { font-size: 80px; }
   .tk-home.tk-page.tk-schedule .schedule-class-media > div { inset: 0 8%; }
   .tk-home.tk-page.tk-schedule .schedule-class-kids .schedule-class-media > div { inset: 0; }
-  .tk-home.tk-page.tk-schedule .detailed-plan { grid-template-columns: minmax(0,1fr); }
-  .tk-home.tk-page.tk-schedule .detailed-plan .detailed-benefits { display: block; }
-  .tk-home.tk-page.tk-schedule .detailed-plan .fee-amounts { gap: 24px; }
   .tk-home.tk-page.tk-schedule .schedule-access { margin-top: 36px; }
 }
 
 .tk-home.tk-page.tk-schedule .page-hero-media img { object-position: 15% center; }
 .tk-home.tk-page.tk-schedule .schedule-hours > div { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 8px; }
 .tk-home.tk-page.tk-schedule .schedule-hours dt { min-width: 9em; font-weight: 900; }
+
+.tk-home.tk-page.tk-schedule .schedule-class-line { margin-block: 24px 8px; }
+@media (max-width: 767px) { .tk-home.tk-page.tk-schedule .schedule-class-line .tk-line-button { width: 100%; } }

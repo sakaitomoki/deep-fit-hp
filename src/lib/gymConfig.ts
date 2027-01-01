@@ -99,7 +99,7 @@ export const gymConfig = {
   kidsMembership: [
     { name: "月4回", price: "¥6,000", priceTaxNote: "（税込 ¥6,600/月）", note: "/ 月" },
     { name: "通い放題", price: "¥8,000", priceTaxNote: "（税込 ¥8,800/月）", note: "/ 月" },
-    { name: "親子キック会員", price: "¥6,000", priceTaxNote: "（税込 ¥6,600/月）", note: "2名まで / 月" },
+    { name: "親子キック会員", price: "¥6,000", priceTaxNote: "（税込 ¥6,600/月）", note: "保護者2名まで / 月" },
   ],
   programs: [
     { name: "ヨガ", subtitle: "Yoga", description: "呼吸と共にゆっくりと体をほぐし、心身のバランスを整えるプログラムです。", image: "/images/program-card-yoga.webp" },
