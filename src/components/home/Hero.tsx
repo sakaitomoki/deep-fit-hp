@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { useReducedMotion } from "framer-motion";
 import { SiInstagram } from "react-icons/si";
 import { Check, ChevronRight, ReceiptText } from "lucide-react";
+import { playSilently } from "@/lib/autoplay";
 import { gymConfig } from "@/lib/gymConfig";
 import { useLang, useT } from "@/lib/i18n";
 import { heroPlaylist } from "./data";
@@ -49,7 +50,9 @@ export default function Hero() {
   const [slotSrc, setSlotSrc] = useState({ a: heroPlaylist[0], b: heroPlaylist[1] });
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
-  const playing = reduced === false && visible && pageVisible;
+  // When the phone refuses autoplay, a looping animated image takes over, because images may still move.
+  const [blocked, setBlocked] = useState(false);
+  const playing = !blocked && visible && pageVisible;
   useEffect(() => {
     const update = () => setPageVisible(!document.hidden);
     update(); document.addEventListener("visibilitychange", update);
@@ -60,7 +63,7 @@ export default function Hero() {
   useEffect(() => {
     if (playing) {
       const incoming = activeSlot === "a" ? videoA.current : videoB.current;
-      incoming?.play().catch(() => {});
+      if (incoming) playSilently(incoming, () => setBlocked(true));
     } else { videoA.current?.pause(); videoB.current?.pause(); }
   }, [playing, activeSlot]);
   useEffect(() => () => { if (crossfadeTimer.current) clearTimeout(crossfadeTimer.current); }, []);
@@ -79,8 +82,9 @@ export default function Hero() {
   }
   return <section className="hero" ref={section} aria-labelledby="hero-title">
     <div className="hero-media" aria-hidden="true">
-      <video ref={videoA} src={reduced === false ? slotSrc.a : undefined} poster="/images/class-fitness-poster.webp" muted playsInline preload="metadata" onEnded={activeSlot === "a" ? advanceVideo : undefined} data-testid="video-hero-bg-a" style={{ opacity: activeSlot === "a" ? 1 : 0 }} />
-      <video ref={videoB} src={reduced === false ? slotSrc.b : undefined} poster="/images/class-fitness-poster.webp" muted playsInline preload="metadata" onEnded={activeSlot === "b" ? advanceVideo : undefined} data-testid="video-hero-bg-b" style={{ opacity: activeSlot === "b" ? 1 : 0 }} />
+      <video ref={videoA} src={slotSrc.a} poster="/images/class-fitness-poster.webp" muted playsInline preload="auto" onEnded={activeSlot === "a" ? advanceVideo : undefined} data-testid="video-hero-bg-a" style={{ opacity: activeSlot === "a" ? 1 : 0 }} />
+      <video ref={videoB} src={slotSrc.b} poster="/images/class-fitness-poster.webp" muted playsInline preload="auto" onEnded={activeSlot === "b" ? advanceVideo : undefined} data-testid="video-hero-bg-b" style={{ opacity: activeSlot === "b" ? 1 : 0 }} />
+      {blocked && <img className="hero-motion" src="/images/hero-motion.webp" width="400" height="712" alt="" data-testid="img-hero-motion" />}
     </div>
     <div className={`hero-copy${ready ? " is-ready" : ""}`}>
       <p className="hero-location"><span>{t("JR尼崎駅 徒歩10分")}</span><span className="hero-location-bar" aria-hidden="true">｜</span><span>{t("キックボクシング×ファンクショナルサーキット")}</span></p>

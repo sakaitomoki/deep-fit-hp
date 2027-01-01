@@ -1,79 +1,19 @@
-import { Link } from "wouter";
-import { Phone, Mail, MapPin, Instagram } from "lucide-react";
-import { SiX, SiLine } from "react-icons/si";
+import { Phone, Mail, MapPin } from "lucide-react";
 import GymLogo from "./GymLogo";
 import { gymConfig } from "@/lib/gymConfig";
 import { useT } from "@/lib/i18n";
-
-const pageLinks = [
-  { href: "/", label: "ホーム" },
-  { href: "/about", label: "DEEP.FITについて" },
-  { href: "/schedule", label: "クラス・料金" },
-  { href: "/kids", label: "キッズクラス" },
-  { href: "/program", label: "ヨガ・ボクササイズ・アニマルフロー" },
-  { href: "/gym-switch", label: "ジム乗り換え" },
-  { href: "/instructors", label: "インストラクター" },
-];
 
 export default function Footer() {
   const t = useT();
   return (
     <footer className="bg-[#2C1F10] text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
           <div className="lg:col-span-1">
             <GymLogo size="md" />
             <p className="mt-4 text-white/60 text-sm leading-relaxed">
               {t("兵庫県尼崎市のサーキット×キックボクシングジム。初心者から上級者まで、あなたの目標をサポートします。")}
             </p>
-            <div className="flex items-center gap-3 mt-5">
-              <a
-                href={gymConfig.sns.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t("DEEP.FIT Instagram公式アカウント")}
-                data-testid="link-sns-instagram"
-                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center transition-all duration-200 hover:bg-[#F2AC55]"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href={gymConfig.sns.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t("DEEP.FIT X（旧Twitter）公式アカウント")}
-                data-testid="link-sns-x"
-                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center transition-all duration-200 hover:bg-[#F2AC55]"
-              >
-                <SiX className="w-4 h-4" />
-              </a>
-              <a
-                href={gymConfig.sns.line}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t("DEEP.FIT LINE公式アカウント")}
-                data-testid="link-sns-line"
-                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center transition-all duration-200 hover:bg-[#F2AC55]"
-              >
-                <SiLine className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="font-heading font-semibold text-base tracking-wider mb-4 text-white/90">PAGES</h3>
-            <ul className="space-y-2">
-              {pageLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-white/60 text-sm hover:text-[#F2AC55] transition-colors duration-200"
-                  >
-                    {t(link.label)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div>

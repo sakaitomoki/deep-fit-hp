@@ -9,9 +9,19 @@
 .tk-mobile-bar .tk-mobile-hint::after { content: ""; position: absolute; top: 100%; left: 50%; border: 4px solid transparent; border-top-color: #22242A; border-bottom: 0; transform: translateX(-50%); }
 .tk-mobile-bar .tk-mobile-action { display: flex; align-items: center; justify-content: center; gap: 5px; padding-top: 5px; font-size: 14px; }
 .tk-mobile-bar .tk-mobile-action svg { width: 20px; height: 20px; }
+@keyframes tk-bar-hop {
+  0%, 34%, 100% { transform: none; }
+  4% { transform: scale(1.04,.9); }
+  11% { transform: translateY(-13px) scale(.98,1.05); }
+  18% { transform: scale(1.04,.92); }
+  24% { transform: translateY(-6px); }
+  30% { transform: scale(1.015,.97); }
+}
+.tk-mobile-bar > .tk-mobile-bar-line { transform-origin: 50% 100%; animation: tk-bar-hop 3.6s ease-in-out 3.3s infinite; }
+.tk-mobile-bar > .tk-mobile-bar-line:is(:active,:focus-visible) { animation: none; }
 .tk-mobile-bar > a:focus-visible { outline: 3px solid #FFF; outline-offset: -3px; }
 .tk-mobile-bar > a:active { background-color: #FFFFFF1F; transform: scale(.95); }
 @media (min-width: 1024px) { .tk-mobile-bar { display: none; } }
 @media (max-width: 389px) { .tk-mobile-bar { grid-template-columns: 1fr 1fr minmax(0,3.1fr) 1fr 1fr; padding-inline: 4px; } .tk-mobile-bar > .tk-mobile-bar-line { margin: 0 2px; } .tk-mobile-bar .tk-mobile-action { font-size: 13px; gap: 4px; } }
 @media (max-width: 359px) { .tk-mobile-bar > a { font-size: 10px; } .tk-mobile-bar .tk-mobile-action { font-size: 11.5px; gap: 3px; } .tk-mobile-bar .tk-mobile-action svg { width: 16px; height: 16px; } }
-@media (prefers-reduced-motion: reduce) { .tk-mobile-bar > a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tk-mobile-bar > a { transition: none; } .tk-mobile-bar > .tk-mobile-bar-line { animation: none; } }

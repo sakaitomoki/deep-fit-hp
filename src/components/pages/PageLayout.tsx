@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
 import { SiInstagram } from "react-icons/si";
+import { playSilently } from "@/lib/autoplay";
 import { gymConfig } from "@/lib/gymConfig";
 import { useLang, useT } from "@/lib/i18n";
 import { yen } from "@/lib/price";
@@ -36,8 +37,13 @@ export function PageHero({ eyebrow, phrases, text, image, alt, video, children }
   const [paused, setPaused] = useState(false);
   const player = useRef<HTMLVideoElement>(null);
   useEffect(() => {
-    if (paused || reducedMotion) player.current?.pause();
-    else player.current?.play().catch(() => {});
+    const video = player.current;
+    if (!video) return;
+    if (paused || reducedMotion) { video.pause(); return; }
+    // If autoplay is refused, the first tap anywhere starts the video.
+    const start = () => playSilently(video, () => document.addEventListener("touchend", start, { once: true }));
+    start();
+    return () => document.removeEventListener("touchend", start);
   }, [paused, reducedMotion]);
   return <header className="page-hero">
     <div className="page-hero-copy" data-reveal>

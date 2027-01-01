@@ -56,9 +56,6 @@ export const common: Record<string, string> = {
   // Current page copy and accessibility text
   "DEEP.FITについて": "About",
   "料金プラン": "Plans",
-  "DEEP.FIT Instagram公式アカウント": "DEEP.FIT official Instagram account",
-  "DEEP.FIT X（旧Twitter）公式アカウント": "DEEP.FIT official X (formerly Twitter) account",
-  "DEEP.FIT LINE公式アカウント": "DEEP.FIT official LINE account",
   "月8回まで": "Up to 8 visits per month",
   "DEEP.FIT サーキットトレーニング×キックボクシングジム": "DEEP.FIT Circuit Training × Kickboxing Gym",
   "DEEP.FIT - JR尼崎駅徒歩10分のサーキットトレーニング×キックボクシングジム": "DEEP.FIT — Circuit Training × Kickboxing Gym, a 10-minute walk from JR Amagasaki Station",
