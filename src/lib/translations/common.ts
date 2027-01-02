@@ -22,7 +22,6 @@ export const common: Record<string, string> = {
   "ページ": "Pages",
   "アクセス": "Access",
   "JR尼崎駅 徒歩10分": "10 min walk from JR Amagasaki Station",
-  "営業時間": "Hours",
   "定休日：木曜日・祝日": "Closed: Thursdays & national holidays",
   "兵庫県尼崎市のサーキット×キックボクシングジム。初心者から上級者まで、あなたの目標をサポートします。":
     "A circuit × kickboxing gym in Amagasaki, Hyogo. We support your goals — from first-timers to advanced athletes.",

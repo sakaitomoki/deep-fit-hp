@@ -62,7 +62,7 @@ export const about: Record<string, string> = {
   "LINEで体験予約": "Book a Trial via LINE",
   "「体験希望」をタップするだけ。スタッフが返信します。": "Just tap “体験希望” (trial request). Our staff will reply.",
   "インストラクターの持つミットにパンチを打つ女性のイラスト": "Illustration of a woman punching pads held by an instructor",
-  "動きやすい服装と水分のみで体験できます。グローブは無料で貸し出します。": "All you need for your trial is comfortable workout clothing and a drink. Gloves are provided free of charge.",
+  "動きやすい服装と水分のみで体験できます。シューズはいりません。グローブは無料で貸し出します。": "All you need for your trial is comfortable workout clothing and a drink. No shoes needed. Gloves are provided free of charge.",
   "「ゆっくりご検討くださいね」とインストラクターが案内するイラスト": "Illustration of an instructor saying, “Take your time to decide.”",
   "ご入会（任意）": "Join If You Wish",
   "体験後、当日入会でキャンペーンが適用されます。無理な勧誘はありません。": "Join on the day of your trial to receive the campaign offer. There is no pressure to sign up.",

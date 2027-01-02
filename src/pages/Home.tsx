@@ -26,6 +26,7 @@ export default function Home() {
       <Hero />
       <Campaign />
       <LineBookingSection />
+      <FirstVisit />
       <CampaignOffers />
       <Reassurance />
       <Classes />
@@ -34,7 +35,6 @@ export default function Home() {
       <FAQ />
       <Store />
       <InstagramBand />
-      <FirstVisit />
       <FinalReserve />
     </div>
   </>;

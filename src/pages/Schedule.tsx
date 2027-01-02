@@ -29,7 +29,7 @@ const notes = [
   ["パーソナルの予約は必要ですか？", "パーソナルトレーニングは予約制です。ご希望の日時をLINEでご相談ください。"],
   ["フリー・対人クラスの参加について", "フリーは会員様の同伴のみドロップイン可能です。対人クラスもドロップイン可。料金は各1回1,100円（税込）です。"],
   ["定休日はいつですか？", gymConfig.hours.closed],
-  ["持ちものは何ですか？", "動きやすい服装・タオル・飲み物。グローブは無料で貸し出しています。"],
+  ["持ちものは何ですか？", "動きやすい服装・タオル・飲み物。シューズはいりません。グローブは無料で貸し出しています。"],
 ];
 
 export default function Schedule() {
@@ -61,7 +61,6 @@ export default function Schedule() {
       <section className="section-space schedule-notes"><div className="tk-container"><Heading phrases={["気になることは、", "来る前に。"]} /><div className="faq-list">{notes.map(([question, answer]) => <details className="faq-item" key={question}><summary><h3>{t(question)}</h3><span aria-hidden="true" /></summary><div className="faq-answer"><p>{t(answer)}</p></div></details>)}</div><p className="page-note"><LineButton inquiry>{t("LINEで相談する")}</LineButton></p></div></section>
       <section className="section-space schedule-facility"><div className="tk-container"><Heading phrases={["充実の設備"]} />
         <div className="page-split"><figure><img className="page-photo" src="/images/smith-machine.jpeg" alt={t("DEEP.FITの個室スミスマシン設備（パワーラック・ケーブル完備）")} width="1000" height="750" loading="lazy" /><figcaption><h3>{t("オールインワン スミスマシン")}</h3><p>{t("パワーラック・ケーブル・プレート全て完備")}</p></figcaption></figure><ul className="page-list schedule-equipment">{gymConfig.equipment.map(item => <li key={item}>{t(item)}</li>)}</ul></div>
-        <div className="page-split schedule-access"><div><h3>{t("アクセス")}</h3><p>{t(gymConfig.addressShort)}</p>{gymConfig.access.map(item => <p key={item}>{t(item)}</p>)}</div><div><h3>{t("営業時間")}</h3><dl className="schedule-hours">{gymConfig.hoursDisplay.filter(item => item.label !== "定休日").map(item => <div key={item.label}><dt>{t(item.label)}</dt><dd>{t(item.time)}</dd></div>)}</dl><p>{t("定休日：")}{t(gymConfig.hours.closed)}</p></div></div>
       </div></section>
     </PageLayout>
   </>;

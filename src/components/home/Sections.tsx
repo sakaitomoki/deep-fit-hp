@@ -69,7 +69,7 @@ export function InstagramBand() {
 }
 export function FirstVisit() {
   const t = useT();
-  return <section className="first-visit section-space"><div className="tk-container"><Heading phrases={["はじめての日は、", "これだけ。"]} /><div className="first-visit-layout"><div className="first-visit-free"><p>{t("体験料")}</p><p className="first-visit-price">¥0</p><p>{t("インスタフォローで無料")}</p></div><ul className="first-visit-list">{[["持ちものは、少しだけ", "動きやすい服装・タオル・飲み物。"], ["グローブは、無料で貸し出し", "買いそろえなくて平気です。"], ["無理な勧誘は、ありません", "体験してから、ゆっくりお考えください。"]].map(([title, text]) => <li key={title}><h3>{t(title)}</h3><p>{t(text)}</p></li>)}</ul></div></div></section>;
+  return <section className="first-visit section-space"><div className="tk-container"><Heading phrases={["はじめての日は、", "これだけ。"]} /><div className="first-visit-layout"><div className="first-visit-free"><p>{t("体験料")}</p><p className="first-visit-price">¥0</p><p>{t("インスタフォローで無料")}</p></div><ul className="first-visit-list">{[["時間は、30分から1時間", "体力に合わせて進めます。空いていれば、当日の体験もできます。"], ["持ちものは、少しだけ", "動きやすい服装・タオル・飲み物。"], ["シューズは、いりません", "室内用のシューズを用意しなくて大丈夫です。"], ["グローブは、無料で貸し出し", "買いそろえなくて平気です。"], ["無理な勧誘は、ありません", "体験してから、ゆっくりお考えください。"]].map(([title, text]) => <li key={title}><h3>{t(title)}</h3><p>{t(text)}</p></li>)}</ul></div></div></section>;
 }
 export function FinalReserve() {
   const t = useT();

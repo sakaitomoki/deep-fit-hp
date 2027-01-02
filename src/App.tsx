@@ -10,6 +10,7 @@ import Footer from "@/components/Footer";
 import MobileContactBar from "@/components/MobileContactBar";
 import MenuDrawer from "@/components/MenuDrawer";
 import LineBookingDialog from "@/components/LineBookingDialog";
+import { useLineTracking } from "@/lib/lineTracking";
 import { useMagnets } from "@/lib/useMagnets";
 import { useScrollReveal } from "@/lib/useScrollReveal";
 
@@ -73,6 +74,7 @@ function Router() {
 
 function App() {
   useMagnets();
+  useLineTracking();
   useScrollReveal();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuOpener = useRef<HTMLButtonElement | null>(null);

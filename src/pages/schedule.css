@@ -28,7 +28,6 @@
 .tk-home.tk-page.tk-schedule .schedule-equipment li { padding-block: 20px; border-top: 1px solid currentColor; font-weight: 900; }
 .tk-home.tk-page.tk-schedule .schedule-facility figcaption { margin-top: 20px; }
 .tk-home.tk-page.tk-schedule .schedule-facility h3 { font-weight: 900; font-size: 24px; }
-.tk-home.tk-page.tk-schedule .schedule-access { border-top: 2px solid currentColor; padding-top: 36px; margin-top: 60px; }
 @media (max-width: 900px) {
   .tk-home.tk-page.tk-schedule .fee-plans { grid-template-columns: minmax(0,1fr); align-items: stretch; }
   .tk-home.tk-page.tk-schedule .fee-card:is([data-metal],[data-tone]) { min-height: 0; }
@@ -42,12 +41,9 @@
   .tk-home.tk-page.tk-schedule .schedule-class-media > span { font-size: 80px; }
   .tk-home.tk-page.tk-schedule .schedule-class-media > div { inset: 0 8%; }
   .tk-home.tk-page.tk-schedule .schedule-class-kids .schedule-class-media > div { inset: 0; }
-  .tk-home.tk-page.tk-schedule .schedule-access { margin-top: 36px; }
 }
 
 .tk-home.tk-page.tk-schedule .page-hero-media img { object-position: 15% center; }
-.tk-home.tk-page.tk-schedule .schedule-hours > div { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 8px; }
-.tk-home.tk-page.tk-schedule .schedule-hours dt { min-width: 9em; font-weight: 900; }
 
 .tk-home.tk-page.tk-schedule .schedule-class-line { margin-block: 24px 8px; }
 @media (max-width: 767px) { .tk-home.tk-page.tk-schedule .schedule-class-line .tk-line-button { width: 100%; } }
