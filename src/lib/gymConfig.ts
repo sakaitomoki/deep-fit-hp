@@ -31,6 +31,7 @@ export const gymConfig = {
     instagram: "https://www.instagram.com/deep.amagasaki/",
     twitter: "https://x.com",
     line: "https://lin.ee/uqfaBm6",
+    lineId: "@693byufa",
   },
   googleMapsUrl: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3279.1523061255643!2d135.4332379!3d34.7265551!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6000efdad0e9e859%3A0x4321cf1e4177f1fd!2sDEEP.FIT%20CIRCUIT%20%C3%97KICKBOXING%20GYM!5e0!3m2!1sja!2sjp!4v1775797181640!5m2!1sja!2sjp",
   trialLesson: {
@@ -38,6 +39,8 @@ export const gymConfig = {
     priceOriginal: "¥2,000",
     priceNumber: 2000,
     instagramFree: true,
+    // Extra closed days ("2027-08-14") to leave out of the trial date picker. Thursdays and public holidays are already left out.
+    closedDates: ["2027-01-02", "2027-01-03"] as string[],
   },
   membership: [
     {

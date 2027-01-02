@@ -14,7 +14,7 @@ const dayLabelsMap: Record<typeof dayOrder[number], string> = {
   mon: "月", tue: "火", wed: "水", thu: "木", fri: "金", sat: "土", sun: "日",
 };
 
-const scheduleBlocks: Record<string, ScheduleBlock[]> = {
+export const scheduleBlocks: Record<string, ScheduleBlock[]> = {
   mon: [
     { start: 6,    end: 10,   label: "フリー", color: "free" },
     { start: 10,   end: 13.5, label: "フィットネス", color: "fitness" },

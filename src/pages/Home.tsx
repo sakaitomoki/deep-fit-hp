@@ -6,6 +6,7 @@ import Hero from "@/components/home/Hero";
 import Campaign, { CampaignOffers } from "@/components/home/Campaign";
 import Prices from "@/components/home/Prices";
 import { Reassurance, Classes, Voices, FAQ, Store, InstagramBand, FirstVisit, FinalReserve } from "@/components/home/Sections";
+import { TrialSlots } from "@/components/home/TrialSlots";
 import "@/components/home/home.css";
 
 export default function Home() {
@@ -26,6 +27,7 @@ export default function Home() {
       <Hero />
       <Campaign />
       <LineBookingSection />
+      <TrialSlots />
       <FirstVisit />
       <CampaignOffers />
       <Reassurance />

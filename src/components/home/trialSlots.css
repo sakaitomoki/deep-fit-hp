@@ -1,0 +1,28 @@
+.tk-home .trial-slots { position: relative; background: var(--ink); color: #FFF; }
+/* Sits on the seam between the two ways to book. */
+.tk-home .trial-either { position: absolute; top: 0; left: 50%; width: max-content; max-width: calc(100% - 32px); padding: 10px 22px; background: var(--yellow); color: var(--ink); font-size: clamp(17px,4.8vw,22px); font-weight: 900; line-height: 1.4; transform: translate(-50%,-50%); }
+.tk-home .trial-slots-body { max-width: 720px; }
+.tk-home .trial-slots button { color: inherit; font: inherit; cursor: pointer; }
+.tk-home .trial-slots button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.tk-home .trial-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); border-bottom: 2px solid #FFFFFF38; }
+.tk-home .trial-slots .trial-day { display: grid; justify-items: center; gap: 2px; padding: 6px 0 14px; font-size: 14px; font-weight: 700; line-height: 1.4; transition: background-color .15s, color .15s; }
+.tk-home .trial-day strong { font-size: clamp(25px,7.4vw,40px); font-weight: 900; line-height: 1.1; letter-spacing: -.02em; }
+.tk-home .trial-day-month { min-height: 1.4em; font-size: 12px; }
+.tk-home .trial-slots .trial-day[aria-pressed="true"] { background: var(--yellow); color: var(--ink); }
+.tk-home .trial-times { display: grid; grid-template-columns: 5.5em minmax(0,1fr); align-items: start; margin-top: 22px; }
+.tk-home .trial-times > p { font-size: 14px; font-weight: 700; line-height: 48px; }
+.tk-home .trial-times > div { display: grid; grid-template-columns: repeat(auto-fill,minmax(76px,1fr)); gap: 8px; }
+.tk-home .trial-slots .trial-time { min-height: 48px; border: 1.5px solid #FFFFFF66; font-size: 18px; font-weight: 700; transition: background-color .15s, color .15s; }
+.tk-home .trial-slots .trial-time[aria-pressed="true"] { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
+@media (hover: hover) { .tk-home .trial-slots :is(.trial-day, .trial-time):not([aria-pressed="true"]):hover { background: #FFFFFF1F; } }
+.tk-home .trial-send { margin-top: 30px; }
+.tk-home .trial-send-empty { display: grid; place-items: center; min-height: 72px; border: 1.5px dashed #FFFFFF66; border-radius: 999px; font-weight: 700; }
+.tk-home .trial-send .tk-line-button { width: 100%; }
+.tk-home .trial-send-note { margin-top: 14px; font-size: 14px; }
+@media (max-width: 767px) {
+  .tk-home .trial-times { grid-template-columns: minmax(0,1fr); margin-top: 18px; }
+  .tk-home .trial-times > p { line-height: 1.5; margin-bottom: 8px; }
+  .tk-home .trial-times > div { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .tk-home .trial-send-empty { min-height: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .tk-home .trial-slots button { transition: none; } }
